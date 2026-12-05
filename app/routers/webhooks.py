@@ -5,6 +5,8 @@ from fastapi.responses import PlainTextResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
+from app.models.user import User
+from app.routers.admin import require_admin
 from app.services.whatsapp_service import handle_whatsapp_message, verify_whatsapp_token
 
 router = APIRouter(prefix="/api/webhooks", tags=["Webhooks"])
@@ -45,7 +47,10 @@ async def whatsapp_webhook(request: Request, db: AsyncSession = Depends(get_db))
 
 
 @router.get("/whatsapp/debug")
-async def whatsapp_debug(db: AsyncSession = Depends(get_db)):
+async def whatsapp_debug(
+    admin: User = Depends(require_admin),
+    db: AsyncSession = Depends(get_db),
+):
     """Debug endpoint to check WhatsApp-connected bots."""
     from sqlalchemy import select
     from app.models.bot import Bot
@@ -69,7 +74,11 @@ async def whatsapp_debug(db: AsyncSession = Depends(get_db)):
 
 
 @router.get("/whatsapp/test-send")
-async def whatsapp_test_send(to: str, db: AsyncSession = Depends(get_db)):
+async def whatsapp_test_send(
+    to: str,
+    admin: User = Depends(require_admin),
+    db: AsyncSession = Depends(get_db),
+):
     """Test sending a WhatsApp message. Usage: ?to=919876543210"""
     from sqlalchemy import select
     from app.models.bot import Bot
