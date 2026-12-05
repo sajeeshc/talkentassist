@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talkent Assist - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=9">
+</head>
+<body>
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="auth-screen">
+        <div class="auth-card">
+            <a href="/" style="text-decoration:none"><h1><img src="/app/assets/talkent.png" alt="Talkent Assist Logo" /></h1></a>
+            <p class="tagline">Build AI chatbots for any platform</p>
+
+            <div id="login-form">
+                <h2>Sign In</h2>
+                <input type="email" id="login-email" placeholder="Email" />
+                <input type="password" id="login-password" placeholder="Password" />
+                <button onclick="login()" class="btn-primary">Sign In</button>
+                <p class="switch-auth">Don't have an account? <a href="#" onclick="showRegister()">Sign up</a></p>
+            </div>
+
+            <div id="register-form" style="display:none">
+                <h2>Create Account</h2>
+                <input type="email" id="reg-email" placeholder="Email" />
+                <input type="password" id="reg-password" placeholder="Password" />
+                <input type="text" id="reg-company" placeholder="Company Name (optional)" />
+                <button onclick="register()" class="btn-primary">Create Account</button>
+                <p class="switch-auth">Already have an account? <a href="#" onclick="showLogin()">Sign in</a></p>
+            </div>
+
+            <div id="auth-error" class="error" style="display:none"></div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" style="display:none">
+        <nav class="sidebar">
+            <div class="logo"><img src="/app/assets/talkent.png" alt="Talkent Assist Logo" /></div>
+            <ul>
+                <li><a href="#overview" onclick="showSection('overview')" class="nav-link active" data-section="overview">📊 Overview</a></li>
+                <li><a href="#bots" onclick="showSection('bots')" class="nav-link" data-section="bots">🤖 My Bots</a></li>
+                <li><a href="#conversations" onclick="showSection('conversations')" class="nav-link" data-section="conversations">💬 Conversations</a></li>
+                <li><a href="#livechat" onclick="showSection('livechat')" class="nav-link" data-section="livechat">🎧 Live Chat <span id="livechat-badge" class="badge-count" style="display:none">0</span></a></li>
+                <li><a href="#leads" onclick="showSection('leads')" class="nav-link" data-section="leads">📋 Leads</a></li>
+                <li><a href="#broadcasts" onclick="showSection('broadcasts')" class="nav-link" data-section="broadcasts">📢 WhatsApp Campaigns</a></li>
+                <li><a href="#billing" onclick="showSection('billing')" class="nav-link" data-section="billing">💳 Billing</a></li>
+                <li><a href="#referrals" onclick="showSection('referrals')" class="nav-link" data-section="referrals">🎁 Referrals</a></li>
+                <li><a href="#settings" onclick="showSection('settings')" class="nav-link" data-section="settings">⚙️ Settings</a></li>
+                <li id="admin-nav" style="display:none"><a href="#admin" onclick="showSection('admin')" class="nav-link" data-section="admin">👑 Admin</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <span id="user-email"></span>
+                <button onclick="logout()" class="btn-small">Logout</button>
+            </div>
+        </nav>
+
+        <main class="content">
+            <!-- Overview Section -->
+            <section id="section-overview" class="section">
+                <h1>Dashboard</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Messages Used</h3>
+                        <div class="stat-value" id="stat-messages">0 / 500</div>
+                        <div class="progress-bar"><div class="progress-fill" id="usage-bar"></div></div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Bots</h3>
+                        <div class="stat-value" id="stat-bots">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Leads Captured</h3>
+                        <div class="stat-value" id="stat-leads">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Conversations</h3>
+                        <div class="stat-value" id="stat-conversations">0</div>
+                    </div>
+                </div>
+
+                <!-- Conversations Chart -->
+                <div class="card" style="margin-top: 24px">
+                    <h2>Conversations (Last 14 Days)</h2>
+                    <div class="chart-container" id="conversations-chart">
+                        <div class="chart-bars" id="chart-bars"></div>
+                        <div class="chart-labels" id="chart-labels"></div>
+                    </div>
+                </div>
+
+                <!-- Recent Leads -->
+                <div class="card" style="margin-top: 24px">
+                    <div class="card-header">
+                        <h2>Recent Leads</h2>
+                        <a href="#leads" onclick="showSection('leads')" class="btn-small">View All</a>
+                    </div>
+                    <div id="recent-leads-list">
+                        <p class="empty-state">No leads captured yet</p>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 24px">
+                    <h2>Quick Start</h2>
+                    <ol class="quickstart">
+                        <li>Create a bot with a custom system prompt</li>
+                        <li>Add knowledge base content (FAQ, docs, etc.)</li>
+                        <li>Copy the embed code and paste it on your website</li>
+                        <li>Connect WhatsApp for multi-channel support</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Bots Section -->
+            <section id="section-bots" class="section" style="display:none">
+                <div class="section-header">
+                    <h1>My Bots</h1>
+                    <button onclick="showCreateBot()" class="btn-primary">+ New Bot</button>
+                </div>
+                <div id="bots-list" class="bots-grid"></div>
+
+                <!-- Create/Edit Bot Modal -->
+                <div id="bot-modal" class="modal" style="display:none">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 id="bot-modal-title">Create Bot</h2>
+                            <button onclick="closeBotModal()" class="btn-close">&times;</button>
+                        </div>
+                        <input type="hidden" id="bot-edit-id" />
+                        <label>Bot Name</label>
+                        <input type="text" id="bot-name" placeholder="My Support Bot" />
+                        <label>Description</label>
+                        <input type="text" id="bot-description" placeholder="Customer support bot for my website" />
+                        <label>System Prompt</label>
+                        <textarea id="bot-prompt" rows="4" placeholder="You are a helpful customer support agent for [Company]..."></textarea>
+                        <label>Model</label>
+                        <select id="bot-model">
+                            <option value="gpt-4o-mini">GPT-4o Mini (Fast & Cheap)</option>
+                            <option value="gpt-4o">GPT-4o (Powerful)</option>
+                            <option value="gpt-4-turbo">GPT-4 Turbo</option>
+                        </select>
+                        <div class="form-row">
+                            <div>
+                                <label>Temperature</label>
+                                <input type="number" id="bot-temperature" value="0.7" min="0" max="2" step="0.1" />
+                            </div>
+                            <div>
+                                <label>Max Tokens</label>
+                                <input type="number" id="bot-max-tokens" value="1000" min="100" max="4000" step="100" />
+                            </div>
+                        </div>
+
+                        <!-- KB Only Mode Toggle -->
+                        <div style="margin-top:16px; display:flex; align-items:center; gap:12px;">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="bot-kb-only" />
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <div>
+                                <span style="font-size:14px; font-weight:500;">Knowledge Base Only Mode</span>
+                                <p style="font-size:12px; color:#64748b; margin:2px 0 0">Bot will only answer from uploaded knowledge base content. Unrelated questions will be politely declined.</p>
+                            </div>
+                        </div>
+
+                        <!-- Knowledge Base -->
+                        <div class="kb-section" style="margin-top:20px; padding-top:16px; border-top:1px solid #e2e8f0">
+                            <h3 style="font-size:15px; margin-bottom:12px">📚 Knowledge Base</h3>
+                            <p style="font-size:12px; color:#64748b; margin-bottom:12px">
+                                Upload FAQs, docs, and product info so your bot can answer questions accurately.
+                            </p>
+
+                            <!-- Add text entries -->
+                            <label>Add Text Entry</label>
+                            <textarea id="kb-text-input" rows="3" placeholder="Paste FAQ, product info, or documentation text here..."></textarea>
+                            <button onclick="addKbText()" class="btn-secondary" style="margin-top:8px; width:auto; padding:8px 16px">+ Add Text</button>
+
+                            <!-- File upload -->
+                            <div style="margin-top:12px">
+                                <label>Upload File (.txt, .csv, .md)</label>
+                                <input type="file" id="kb-file-input" accept=".txt,.csv,.md" style="margin-top:4px" />
+                                <button onclick="uploadKbFile()" class="btn-secondary" style="margin-top:8px; width:auto; padding:8px 16px">📤 Upload File</button>
+                            </div>
+
+                            <!-- Scrape Website URL -->
+                            <div style="margin-top:16px; padding:16px; background:#f0f4ff; border-radius:10px; border:1px solid #e0e7ff">
+                                <label style="font-weight:600;color:#4338ca">🌐 Import from Website URL</label>
+                                <p style="font-size:11px; color:#64748b; margin:4px 0 8px">Paste your website URL and we'll auto-scrape the content to train your bot.</p>
+                                <div style="display:flex;gap:8px;align-items:end">
+                                    <input type="url" id="scrape-url-input" placeholder="https://yourwebsite.com" style="flex:1" />
+                                    <select id="scrape-max-pages" style="width:auto;padding:9px 8px;font-size:13px">
+                                        <option value="5">5 pages</option>
+                                        <option value="10" selected>10 pages</option>
+                                        <option value="20">20 pages</option>
+                                    </select>
+                                </div>
+                                <button onclick="scrapeWebsite()" class="btn-primary" style="margin-top:8px;width:auto;padding:8px 20px;font-size:13px" id="scrape-btn">🔍 Scrape & Import</button>
+                                <div id="scrape-status" style="margin-top:8px;font-size:12px;color:#64748b;display:none"></div>
+                            </div>
+
+                            <!-- Current entries list -->
+                            <div id="kb-entries" style="margin-top:16px"></div>
+                        </div>
+
+                        <!-- WhatsApp Integration -->
+                        <div class="wa-section" style="margin-top:20px; padding-top:16px; border-top:1px solid #e2e8f0">
+                            <h3 style="font-size:15px; margin-bottom:12px">📱 WhatsApp Integration</h3>
+                            <p style="font-size:12px; color:#64748b; margin-bottom:12px">
+                                Connect your own WhatsApp Business number. Get credentials from
+                                <a href="https://developers.facebook.com" target="_blank">Meta for Developers</a>.
+                            </p>
+                            <label>WhatsApp Phone Number ID</label>
+                            <input type="text" id="bot-wa-phone-id" placeholder="e.g. 115234567890123" />
+                            <label>WhatsApp API Token</label>
+                            <input type="password" id="bot-wa-token" placeholder="Your permanent access token from Meta" />
+                            <label>Webhook Verify Token</label>
+                            <input type="text" id="bot-wa-verify" placeholder="Any secret string you choose" />
+                            <p style="font-size:11px; color:#64748b; margin-top:6px">
+                                Set your webhook URL to: <code id="wa-webhook-url"></code>
+                            </p>
+                        </div>
+
+                        <div style="margin-top:16px;padding:16px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;">
+                            <h3 style="font-size:15px; margin-bottom:12px">🔗 Lead Webhook</h3>
+                            <p style="font-size:12px; color:#64748b; margin-bottom:12px">
+                                Receive lead data via HTTP POST when a new lead is captured. Use with Zapier, Make, or your CRM.
+                            </p>
+                            <label>Webhook URL</label>
+                            <input type="url" id="bot-webhook-url" placeholder="https://hooks.zapier.com/..." />
+                            <label style="margin-top:8px;display:flex;align-items:center;gap:8px;cursor:pointer;">
+                                <input type="checkbox" id="bot-lead-capture" checked style="width:auto;" />
+                                Enable lead capture form in widget
+                            </label>
+                        </div>
+
+                        <button onclick="saveBot()" class="btn-primary" style="margin-top:16px">Save Bot</button>
+
+                        <!-- Install / Embed -->
+                        <div class="install-section" style="margin-top:20px; padding-top:16px; border-top:1px solid #e2e8f0">
+                            <h3 style="font-size:15px; margin-bottom:12px">🚀 Install on Your Website</h3>
+                            <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+                                <button onclick="showInstallTab('embed')" class="btn-secondary install-tab active" style="width:auto;padding:6px 14px;font-size:12px" data-tab="embed">HTML Embed</button>
+                                <button onclick="showInstallTab('wordpress')" class="btn-secondary install-tab" style="width:auto;padding:6px 14px;font-size:12px" data-tab="wordpress">WordPress</button>
+                                <button onclick="showInstallTab('shopify')" class="btn-secondary install-tab" style="width:auto;padding:6px 14px;font-size:12px" data-tab="shopify">Shopify</button>
+                            </div>
+                            <div id="install-content" style="background:#1e293b;border-radius:8px;padding:16px;position:relative">
+                                <button onclick="copyInstallCode()" style="position:absolute;top:8px;right:8px;background:#334155;color:#fff;border:none;padding:4px 10px;border-radius:4px;cursor:pointer;font-size:11px">📋 Copy</button>
+                                <pre id="install-code" style="color:#e2e8f0;font-size:12px;margin:0;overflow-x:auto;white-space:pre-wrap"></pre>
+                            </div>
+                            <div id="install-instructions" style="margin-top:8px;font-size:12px;color:#64748b"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Conversations Section -->
+            <section id="section-conversations" class="section" style="display:none">
+                <h1>Conversations</h1>
+                <div class="custom-dropdown" id="conv-bot-dropdown">
+                    <div class="custom-dropdown-trigger" onclick="toggleDropdown('conv-bot-dropdown')">
+                        <span class="dd-placeholder">Select a bot...</span>
+                        <span class="dd-arrow"><svg viewBox="0 0 12 12"><path d="M6 8.5L1.5 4h9L6 8.5z"/></svg></span>
+                    </div>
+                    <div class="custom-dropdown-menu"></div>
+                </div>
+                <input type="hidden" id="conv-bot-select" value="" />
+                <div id="conversations-list" class="conversations-list" style="margin-top:16px"></div>
+
+                <!-- Conversation Detail Modal -->
+                <div id="conv-modal" class="modal" style="display:none">
+                    <div class="modal-content modal-lg">
+                        <div class="modal-header">
+                            <h2>Conversation</h2>
+                            <button onclick="closeConvModal()" class="btn-close">&times;</button>
+                        </div>
+                        <div id="conv-messages" class="conv-messages"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Billing Section -->
+            <section id="section-billing" class="section" style="display:none">
+                <h1>Billing</h1>
+
+                <!-- Current Subscription Status Card -->
+                <div id="subscription-status-card" class="card" style="margin-bottom:24px;display:none">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px">
+                        <div>
+                            <h3 style="margin:0 0 8px;font-size:18px">Current Subscription</h3>
+                            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                                <span id="sub-plan-badge" class="status-badge status-active" style="font-size:14px;padding:6px 12px"></span>
+                                <span id="sub-status-badge" class="status-badge"></span>
+                            </div>
+                            <p id="sub-period-info" style="margin:12px 0 0;color:#64748b;font-size:14px"></p>
+                            <p id="sub-cancel-warning" style="margin:8px 0 0;color:#f59e0b;font-size:14px;display:none"></p>
+                        </div>
+                        <div id="sub-actions" style="display:flex;gap:8px;flex-wrap:wrap">
+                            <button id="btn-cancel-sub" class="btn-danger-lg" onclick="cancelSubscription()">Cancel Subscription</button>
+                            <button id="btn-reactivate-sub" class="btn-primary" style="width:auto;padding:10px 20px;display:none" onclick="reactivateSubscription()">Reactivate</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Billing Tabs -->
+                <div class="admin-tabs" style="margin-bottom:24px;border-bottom:1px solid #e2e8f0;">
+                    <button class="admin-tab active" data-tab="plans" onclick="switchBillingTab('plans')">Plans</button>
+                    <button class="admin-tab" data-tab="payments" onclick="switchBillingTab('payments')">Payment History</button>
+                    <button class="admin-tab" data-tab="subhistory" onclick="switchBillingTab('subhistory')">Subscription History</button>
+                    <button class="admin-tab" data-tab="apikeys" onclick="switchBillingTab('apikeys')">🔑 API Keys</button>
+                </div>
+
+                <!-- Plans Tab -->
+                <div id="billing-tab-plans" class="billing-tab-content">
+                    <div class="plans-grid" id="plans-grid"></div>
+                </div>
+
+                <!-- Subscription History Tab -->
+                <div id="billing-tab-subhistory" class="billing-tab-content" style="display:none">
+                    <div class="card">
+                        <h2>Subscription History</h2>
+                        <p style="color:#64748b;margin:-8px 0 16px;font-size:14px">Track your plan changes, cancellations, and reactivations.</p>
+                        <div id="subscription-history-container">
+                            <table class="data-table" id="subscription-history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Event</th>
+                                        <th>From Plan</th>
+                                        <th>To Plan</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="subscription-history-body"></tbody>
+                            </table>
+                            <div id="subscription-history-empty" style="display:none;text-align:center;padding:32px;color:#64748b">
+                                <p style="font-size:48px;margin:0">📋</p>
+                                <p style="margin:16px 0 0">No subscription history yet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment History Tab -->
+                <div id="billing-tab-payments" class="billing-tab-content" style="display:none">
+                    <div class="card">
+                        <h2>Payment History</h2>
+                        <div id="payment-history-container">
+                            <table class="data-table" id="payment-history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Plan</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Provider</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="payment-history-body"></tbody>
+                            </table>
+                            <div id="payment-history-empty" style="display:none;text-align:center;padding:32px;color:#64748b">
+                                No payment history yet
+                            </div>
+                            <div id="payment-history-pagination" class="pagination" style="margin-top:16px"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Keys Tab -->
+                <div id="billing-tab-apikeys" class="billing-tab-content" style="display:none">
+                    <div class="card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:16px">
+                            <div>
+                                <h2 style="margin:0">API Keys</h2>
+                                <p style="margin:8px 0 0;color:#64748b;font-size:14px">Programmatic access to Talkent Assist API</p>
+                            </div>
+                            <button class="btn btn-primary" style="width:auto;padding:11px 22px" onclick="showCreateApiKeyModal()">+ Create API Key</button>
+                        </div>
+                        
+                        <div id="api-keys-upgrade-notice" style="display:none;background:#fef3c7;border:1px solid #f59e0b;border-radius:12px;padding:20px;margin-bottom:24px">
+                            <strong style="color:#92400e">🔒 Business or Enterprise Plan Required</strong>
+                            <p style="margin:8px 0 0;color:#92400e;font-size:14px">API keys allow programmatic access to your chatbots. Upgrade to Business or Enterprise plan to enable API access.</p>
+                            <button class="btn btn-primary" style="margin-top:12px" onclick="switchBillingTab('plans')">View Plans</button>
+                        </div>
+                        
+                        <div id="api-keys-container">
+                            <table class="data-table" id="api-keys-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Key</th>
+                                        <th>Created</th>
+                                        <th>Last Used</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="api-keys-body"></tbody>
+                            </table>
+                            <div id="api-keys-empty" style="display:none;text-align:center;padding:32px;color:#64748b">
+                                <p style="font-size:48px;margin:0">🔑</p>
+                                <p style="margin:16px 0 0">No API keys yet. Create one to get started.</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top:24px;padding:20px;background:#f8fafc;border-radius:12px">
+                            <h3 style="margin:0 0 12px;font-size:16px">Using API Keys</h3>
+                            <p style="margin:0 0 12px;color:#64748b;font-size:14px">Include your API key in the <code style="background:#e2e8f0;padding:2px 6px;border-radius:4px">X-API-Key</code> header:</p>
+                            <pre style="background:#1e293b;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;font-size:13px">curl -X POST "https://your-domain.com/api/chat/message" \
+  -H "X-API-Key: ta_your_api_key_here" \
+  -H "Content-Type: application/json" \
+  -d '{"bot_id": "your-bot-id", "message": "Hello"}'</pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Referral Section -->
+            <section id="section-referrals" class="section" style="display:none">
+                <h1>🎁 Referral Program</h1>
+                <p style="color:#64748b;margin:-8px 0 20px">Invite friends and earn bonus messages for every signup and upgrade.</p>
+                <div id="referral-content">
+                    <div class="card" style="text-align:center;padding:40px">
+                        <p style="color:#64748b">Loading referral info...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Section (Superadmin only) -->
+            <section id="section-admin" class="section" style="display:none">
+                <h1>Admin Dashboard</h1>
+
+                <!-- Admin Tabs -->
+                <div class="admin-tabs" style="margin-bottom:24px;border-bottom:1px solid #e2e8f0;display:flex;gap:8px;">
+                    <button class="admin-tab active" data-tab="customers" onclick="switchAdminTab('customers')">Customers</button>
+                    <button class="admin-tab" data-tab="payments" onclick="switchAdminTab('payments')">All Payments</button>
+                </div>
+
+                <!-- Customers Tab -->
+                <div id="admin-tab-customers" class="admin-tab-content">
+                    <div class="card">
+                        <h2>Customer List</h2>
+                        <table class="data-table" id="admin-customers-table">
+                            <thead>
+                                <tr>
+                                    <th>Email</th>
+                                    <th>Company</th>
+                                    <th>Plan</th>
+                                    <th>Total Payments</th>
+                                    <th>Total Amount</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-customers-body"></tbody>
+                        </table>
+                        <div id="admin-customers-pagination" class="pagination" style="margin-top:16px"></div>
+                    </div>
+                </div>
+
+                <!-- All Payments Tab -->
+                <div id="admin-tab-payments" class="admin-tab-content" style="display:none">
+                    <div class="card">
+                        <h2>All Payments</h2>
+                        <table class="data-table" id="admin-payments-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Customer</th>
+                                    <th>Plan</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Provider</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-payments-body"></tbody>
+                        </table>
+                        <div id="admin-payments-pagination" class="pagination" style="margin-top:16px"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Payment Detail Modal -->
+            <div id="payment-detail-modal" class="modal" style="display:none">
+                <div class="modal-content" style="width:500px">
+                    <div class="modal-header">
+                        <h2>Payment Details</h2>
+                        <button onclick="closePaymentDetailModal()" class="btn-close">&times;</button>
+                    </div>
+                    <div id="payment-detail-content"></div>
+                </div>
+            </div>
+
+            <!-- Customer Detail Modal -->
+            <div id="customer-detail-modal" class="modal" style="display:none">
+                <div class="modal-content" style="width:600px">
+                    <div class="modal-header">
+                        <h2>Customer Details</h2>
+                        <button onclick="closeCustomerDetailModal()" class="btn-close">&times;</button>
+                    </div>
+                    <div id="customer-detail-content"></div>
+                </div>
+            </div>
+
+            <!-- Customer Payment Detail Modal -->
+            <div id="customer-payment-detail-modal" class="modal" style="display:none">
+                <div class="modal-content" style="width:440px">
+                    <div class="modal-header">
+                        <h2>Payment Details</h2>
+                        <button onclick="closeCustomerPaymentDetailModal()" class="btn-close">&times;</button>
+                    </div>
+                    <div id="customer-payment-detail-content"></div>
+                </div>
+            </div>
+
+            <!-- WhatsApp Campaigns / Broadcasts Section -->
+            <section id="section-broadcasts" class="section" style="display:none">
+                <h1>📢 WhatsApp Campaigns</h1>
+                <p style="color:#64748b;margin:-8px 0 20px;font-size:14px">Send an approved WhatsApp template (e.g. fee reminders) to many contacts. Replies are handled by your chatbot automatically.</p>
+
+                <div class="card" style="margin-bottom:20px">
+                    <label style="font-weight:600;font-size:14px">Select WhatsApp-connected bot</label>
+                    <select id="bc-bot" onchange="loadBroadcastQuota(); loadBroadcastContacts(); loadContacts()" style="width:100%;padding:10px;margin-top:8px;border:1px solid #e2e8f0;border-radius:8px"></select>
+                    <div id="bc-quota" style="margin-top:12px;font-size:14px;color:#64748b"></div>
+                    <div id="bc-not-connected" style="display:none;margin-top:12px;padding:12px 14px;background:#fef3c7;color:#92400e;border-radius:8px;font-size:13px">
+                        This bot has no WhatsApp connection. Connect WhatsApp in the bot's settings first.
+                    </div>
+                </div>
+
+                <div class="admin-tabs" style="margin-bottom:20px;border-bottom:1px solid #e2e8f0">
+                    <button class="admin-tab active" data-tab="compose" onclick="switchBroadcastTab('compose')">Compose</button>
+                    <button class="admin-tab" data-tab="contacts" onclick="switchBroadcastTab('contacts')">Contacts</button>
+                    <button class="admin-tab" data-tab="optouts" onclick="switchBroadcastTab('optouts')">Opt-outs</button>
+                </div>
+
+                <!-- Compose tab -->
+                <div id="broadcast-tab-compose" class="broadcast-tab-content">
+                    <div class="card">
+                        <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px">
+                            <div>
+                                <label style="font-weight:600;font-size:14px">Approved template name</label>
+                                <input id="bc-template" type="text" placeholder="e.g. fee_reminder" style="width:100%;padding:10px;margin-top:6px;border:1px solid #e2e8f0;border-radius:8px" />
+                            </div>
+                            <div>
+                                <label style="font-weight:600;font-size:14px">Language</label>
+                                <input id="bc-language" type="text" value="en" style="width:100%;padding:10px;margin-top:6px;border:1px solid #e2e8f0;border-radius:8px" />
+                            </div>
+                        </div>
+
+                        <label style="font-weight:600;font-size:14px;display:block;margin-top:16px">Recipient source</label>
+                        <select id="bc-recipient-source" onchange="switchRecipientSource()" style="width:100%;padding:10px;margin-top:6px;border:1px solid #e2e8f0;border-radius:8px">
+                            <option value="paste">Paste recipient rows</option>
+                            <option value="saved">Choose saved contacts</option>
+                        </select>
+                        <div id="bc-paste-source">
+                        <label style="font-weight:600;font-size:14px;display:block;margin-top:16px">Recipients</label>
+                        <p style="font-size:12px;color:#64748b;margin:4px 0 6px">One per line: <code>phone,var1,var2</code> — first value is the phone (with country code, no +), the rest fill your template's <code>{{1}}</code>, <code>{{2}}</code> …<br>Example: <code>919895243772,Alex,5000</code></p>
+                        <textarea id="bc-recipients" rows="8" placeholder="919895243772,Alex,5000&#10;918123456789,Priya,3500" style="width:100%;padding:10px;border:1px solid #e2e8f0;border-radius:8px;font-family:monospace;font-size:13px"></textarea>
+                        <div id="bc-count" style="font-size:12px;color:#64748b;margin-top:6px"></div>
+                        </div>
+                        <div id="bc-saved-source" style="display:none;margin-top:14px">
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px">
+                                <span id="bc-saved-count" style="font-size:13px;color:#64748b">No contacts selected</span>
+                                <button type="button" class="btn-secondary" onclick="loadBroadcastContacts()">Refresh contacts</button>
+                            </div>
+                            <div id="bc-saved-contacts" style="max-height:240px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;padding:8px">
+                                <p style="color:#64748b;font-size:13px">Loading contacts…</p>
+                            </div>
+                        </div>
+
+                        <label style="display:flex;align-items:flex-start;gap:10px;margin-top:16px;font-size:13px;color:#334155;cursor:pointer">
+                            <input type="checkbox" id="bc-consent" style="margin-top:2px" />
+                            <span>I confirm every recipient has <strong>opted in</strong> to receive WhatsApp messages from this business. Sending to people who haven't consented can get your WhatsApp number <strong>banned by Meta</strong>.</span>
+                        </label>
+
+                        <button id="bc-send" class="btn-primary" style="margin-top:16px;width:auto;padding:12px 28px" onclick="sendBroadcast()">Send Campaign</button>
+                        <div id="bc-result" style="margin-top:16px"></div>
+                    </div>
+                </div>
+
+                <!-- Saved contacts tab -->
+                <div id="broadcast-tab-contacts" class="broadcast-tab-content" style="display:none">
+                    <div class="card" style="margin-bottom:16px">
+                        <h2 style="margin-top:0">Import contacts from CSV</h2>
+                        <p style="font-size:13px;color:#64748b">Required columns: <code>phone,opted_in</code>. For opted-in rows, include <code>consent_source</code> describing how permission was given (for example: <em>Website signup form</em>, <em>Checkout opt-in</em>, or <em>WhatsApp START</em>). <code>consented_at</code> is optional; if omitted, we record the import time. Optional: <code>name,var1,var2,…</code> for template personalization. Only mark opted_in=true when you have valid consent evidence.</p>
+                        <label for="bc-csv-file" class="file-drop" id="bc-csv-drop">
+                            <input id="bc-csv-file" type="file" accept=".csv,text/csv" onchange="updateCsvFileName()" />
+                            <span class="file-drop-icon">📄</span>
+                            <span class="file-drop-text">
+                                <strong id="bc-csv-filename">Choose a CSV file</strong>
+                                <small>or drag and drop it here — max 2 MB</small>
+                            </span>
+                            <span class="btn-secondary file-drop-browse">Browse</span>
+                        </label>
+                        <div style="display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap">
+                            <button type="button" class="btn-secondary" onclick="importContactsCsv()">Import CSV</button>
+                            <button type="button" class="btn-secondary" onclick="downloadContactsCsvTemplate()">Download CSV example</button>
+                            <span id="bc-import-result" style="font-size:13px;color:#64748b"></span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                            <h2 style="margin:0">Saved contacts</h2>
+                            <button type="button" class="btn-secondary" onclick="loadContacts()">Refresh</button>
+                        </div>
+                        <div id="bc-contacts-list"><p style="color:#64748b;font-size:13px">Loading contacts…</p></div>
+                    </div>
+                </div>
+
+                <!-- Opt-outs tab -->
+                <div id="broadcast-tab-optouts" class="broadcast-tab-content" style="display:none">
+                    <div class="card">
+                        <p style="font-size:13px;color:#64748b;margin:0 0 12px">People who replied <strong>STOP</strong> are listed here and are automatically excluded from every campaign. You can add or remove numbers manually.</p>
+                        <div style="display:flex;gap:8px;margin-bottom:16px">
+                            <input id="bc-optout-phone" type="text" placeholder="Phone (e.g. 919895243772)" style="flex:1;padding:10px;border:1px solid #e2e8f0;border-radius:8px" />
+                            <button class="btn-secondary" onclick="addOptOut()">Add</button>
+                        </div>
+                        <div id="bc-optout-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leads Section -->
+            <section id="section-leads" class="section" style="display:none">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                    <div>
+                        <h1>Leads</h1>
+                        <p style="color:#64748b;">Captured leads from your chatbot conversations</p>
+                    </div>
+                    <div style="display:flex;gap:10px;">
+                        <select id="leads-filter-status" onchange="loadLeads()" style="padding:8px 12px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px;">
+                            <option value="">All Status</option>
+                            <option value="new">New</option>
+                            <option value="contacted">Contacted</option>
+                            <option value="qualified">Qualified</option>
+                            <option value="converted">Converted</option>
+                        </select>
+                        <button onclick="exportLeads()" class="btn-secondary">📥 Export CSV</button>
+                    </div>
+                </div>
+                <div id="leads-stats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;"></div>
+                <div class="card">
+                    <table id="leads-table" style="width:100%;border-collapse:collapse;">
+                        <thead>
+                            <tr style="border-bottom:2px solid #e2e8f0;text-align:left;">
+                                <th style="padding:12px 8px;font-size:12px;color:#64748b;text-transform:uppercase;">Name</th>
+                                <th style="padding:12px 8px;font-size:12px;color:#64748b;text-transform:uppercase;">Email</th>
+                                <th style="padding:12px 8px;font-size:12px;color:#64748b;text-transform:uppercase;">Phone</th>
+                                <th style="padding:12px 8px;font-size:12px;color:#64748b;text-transform:uppercase;">Source</th>
+                                <th style="padding:12px 8px;font-size:12px;color:#64748b;text-transform:uppercase;">Status</th>
+                                <th style="padding:12px 8px;font-size:12px;color:#64748b;text-transform:uppercase;">Date</th>
+                                <th style="padding:12px 8px;font-size:12px;color:#64748b;text-transform:uppercase;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leads-tbody"></tbody>
+                    </table>
+                    <div id="leads-empty" style="display:none;text-align:center;padding:40px;color:#64748b;">
+                        <p style="font-size:18px;">📋 No leads yet</p>
+                        <p>Leads will appear here when visitors fill out the contact form in your chatbot widget.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Chat Section -->
+            <section id="section-livechat" class="section" style="display:none">
+                <h1>Live Chat</h1>
+                <p style="color:#64748b;margin-bottom:20px">Conversations waiting for your response or currently being handled.</p>
+                <div class="livechat-container">
+                    <div class="livechat-sidebar" id="livechat-list">
+                        <div class="livechat-empty">No pending conversations</div>
+                    </div>
+                    <div class="livechat-main" id="livechat-main">
+                        <div class="livechat-placeholder">
+                            <div style="text-align:center;color:#94a3b8;padding:60px 20px">
+                                <div style="font-size:48px;margin-bottom:16px">🎧</div>
+                                <h3 style="margin-bottom:8px;color:#64748b">Select a conversation</h3>
+                                <p>When visitors request a human agent, conversations will appear here.</p>
+                            </div>
+                        </div>
+                        <div class="livechat-chat" id="livechat-chat" style="display:none">
+                            <div class="livechat-chat-header" id="livechat-chat-header">
+                                <div>
+                                    <strong id="livechat-visitor-name">Visitor</strong>
+                                    <span id="livechat-visitor-status" class="livechat-status">offline</span>
+                                </div>
+                                <button onclick="resolveConversation()" class="btn-secondary" style="padding:6px 14px;font-size:12px">✓ Resolve</button>
+                            </div>
+                            <div class="livechat-messages" id="livechat-messages"></div>
+                            <div class="livechat-input-area">
+                                <input type="text" id="livechat-input" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendAgentMessage()" />
+                                <button onclick="sendAgentMessage()" class="btn-primary" style="padding:10px 18px">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="section-settings" class="section" style="display:none">
+                <h1>Settings</h1>
+
+                <!-- Email Preferences -->
+                <div class="card" style="margin-bottom:24px">
+                    <h2>Email Preferences</h2>
+                    <p style="color:#64748b;margin-bottom:16px">Manage your email notification settings.</p>
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:16px;background:#f8fafc;border-radius:10px">
+                        <div>
+                            <div style="font-weight:600;margin-bottom:4px">Daily Digest</div>
+                            <div style="font-size:13px;color:#64748b">Receive a daily email summary of your chatbot performance (conversations, messages, leads)</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="daily-digest-toggle" onchange="toggleDailyDigest(this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Widget Embed Code</h2>
+                    <p>Select a bot and copy the embed code to add to your website.</p>
+                    <div class="custom-dropdown" id="embed-bot-dropdown" style="margin-top:14px;">
+                        <div class="custom-dropdown-trigger" onclick="toggleDropdown('embed-bot-dropdown')">
+                            <span class="dd-placeholder">Select a bot...</span>
+                            <span class="dd-arrow"><svg viewBox="0 0 12 12"><path d="M6 8.5L1.5 4h9L6 8.5z"/></svg></span>
+                        </div>
+                        <div class="custom-dropdown-menu"></div>
+                    </div>
+                    <input type="hidden" id="embed-bot-select" value="" />
+                    <pre id="embed-code" class="embed-code" style="display:none"></pre>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="app.js?v=12"></script>
+</body>
+</html>

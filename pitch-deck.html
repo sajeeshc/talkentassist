@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talkent Assist — Pitch Deck</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #fff; color: #1e293b; }
+        
+        .slide {
+            width: 100%;
+            min-height: 100vh;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            page-break-after: always;
+            position: relative;
+        }
+        
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+        
+        .brand-footer {
+            position: absolute;
+            bottom: 30px;
+            left: 80px;
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        /* Slide 1: Cover */
+        .slide-cover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            align-items: center;
+        }
+        .slide-cover h1 { font-size: 56px; font-weight: 800; margin-bottom: 16px; }
+        .slide-cover .tagline { font-size: 22px; opacity: 0.9; margin-bottom: 40px; font-weight: 400; }
+        .slide-cover .meta { font-size: 14px; opacity: 0.7; }
+
+        /* Common styles */
+        .slide h2 { font-size: 36px; font-weight: 700; margin-bottom: 30px; color: #1e293b; }
+        .slide h2 .accent { color: #667eea; }
+        .slide h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+        .slide p { font-size: 16px; line-height: 1.7; color: #475569; }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 20px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; margin-top: 20px; }
+        .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; margin-top: 20px; }
+
+        .card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+        }
+        .card .icon { font-size: 32px; margin-bottom: 12px; }
+        .card h3 { font-size: 16px; color: #1e293b; }
+        .card p { font-size: 14px; color: #64748b; line-height: 1.6; }
+
+        .stat-card {
+            text-align: center;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 30px 20px;
+        }
+        .stat-card .number { font-size: 36px; font-weight: 800; color: #667eea; }
+        .stat-card .label { font-size: 13px; color: #64748b; margin-top: 4px; }
+
+        .problem-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+        .problem-item .num {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: #fee2e2; color: #ef4444; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; font-size: 14px;
+        }
+        .problem-item h3 { font-size: 18px; margin-bottom: 4px; }
+        .problem-item p { font-size: 14px; }
+
+        .solution-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+        .solution-item .num {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: #dcfce7; color: #16a34a; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; font-size: 14px;
+        }
+
+        .pricing-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .pricing-table th { text-align: left; padding: 12px 16px; background: #f1f5f9; font-size: 13px; color: #64748b; text-transform: uppercase; }
+        .pricing-table td { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+        .pricing-table .highlight { background: #f0f0ff; }
+
+        .tech-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin: 4px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+        .timeline-item .dot {
+            width: 12px; height: 12px; border-radius: 50%;
+            background: #667eea; margin-top: 5px; flex-shrink: 0;
+        }
+        .timeline-item .dot.done { background: #16a34a; }
+        .timeline-item .dot.next { background: #f59e0b; }
+
+        ul.features-list { list-style: none; padding: 0; }
+        ul.features-list li { padding: 8px 0; font-size: 15px; color: #475569; border-bottom: 1px solid #f1f5f9; }
+        ul.features-list li::before { content: "✓ "; color: #16a34a; font-weight: 700; }
+
+        .cta-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .cta-box h3 { color: white; font-size: 24px; margin-bottom: 12px; }
+        .cta-box p { color: rgba(255,255,255,0.9); font-size: 16px; }
+
+        @media print {
+            .slide { padding: 40px 50px; }
+            .slide-cover h1 { font-size: 44px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Cover -->
+<div class="slide slide-cover">
+    <h1>Talkent Assist</h1>
+    <p class="tagline">AI Chatbots That Sell, Support & Scale — In Any Language</p>
+    <p class="meta">Seed Funding Pitch • June 2026</p>
+</div>
+
+<!-- Slide 2: Problem -->
+<div class="slide">
+    <h2>The <span class="accent">Problem</span></h2>
+    <p style="font-size:18px; color:#64748b; margin-bottom:30px;">Small & mid-sized businesses lose customers because they can't provide instant, multilingual support.</p>
+    
+    <div class="problem-item">
+        <div class="num">1</div>
+        <div>
+            <h3>Missed Leads</h3>
+            <p>79% of visitors leave without converting if they don't get an immediate response. Businesses can't staff live chat 24/7.</p>
+        </div>
+    </div>
+    <div class="problem-item">
+        <div class="num">2</div>
+        <div>
+            <h3>Language Barriers</h3>
+            <p>Global customers abandon interactions when support isn't in their language. Hiring multilingual agents costs $3,000–$5,000/month per language.</p>
+        </div>
+    </div>
+    <div class="problem-item">
+        <div class="num">3</div>
+        <div>
+            <h3>No AI-to-Human Bridge</h3>
+            <p>Existing chatbots fully automate (frustrating) or fully rely on humans (expensive). There's no seamless middle ground.</p>
+        </div>
+    </div>
+    <div class="problem-item">
+        <div class="num">4</div>
+        <div>
+            <h3>Fragmented Tools</h3>
+            <p>Businesses juggle separate tools for chat, lead capture, CRM, WhatsApp, and analytics — $200-500/month combined.</p>
+        </div>
+    </div>
+    <span class="brand-footer">Talkent Assist</span>
+    <span class="slide-number">2</span>
+</div>
+
+<!-- Slide 3: Solution -->
+<div class="slide">
+    <h2>Our <span class="accent">Solution</span></h2>
+    <p style="font-size:18px; color:#64748b; margin-bottom:30px;">One platform that replaces 5 tools — deployed in under 5 minutes.</p>
+    
+    <div class="solution-item">
+        <div class="num">✓</div>
+        <div>
+            <h3>Multilingual Auto-Detection</h3>
+            <p>AI automatically detects visitor language and responds in 50+ languages — no configuration, no translation services needed.</p>
+        </div>
+    </div>
+    <div class="solution-item">
+        <div class="num">✓</div>
+        <div>
+            <h3>Lead Capture & CRM Webhook</h3>
+            <p>Automatically collect visitor details and push leads instantly to Zapier, HubSpot, Salesforce, or any CRM via HTTP webhook.</p>
+        </div>
+    </div>
+    <div class="solution-item">
+        <div class="num">✓</div>
+        <div>
+            <h3>Seamless AI → Human Handoff</h3>
+            <p>AI handles routine queries 24/7. When a customer needs a human, transfer happens instantly with full context — real-time WebSocket chat.</p>
+        </div>
+    </div>
+    <div class="solution-item">
+        <div class="num">✓</div>
+        <div>
+            <h3>Knowledge-Grounded AI (RAG)</h3>
+            <p>Train on your PDFs, FAQs, and docs. Retrieval-Augmented Generation ensures accurate, business-specific answers — not hallucinations.</p>
+        </div>
+    </div>
+    <span class="brand-footer">Talkent Assist</span>
+    <span class="slide-number">3</span>
+</div>
+
+<!-- Slide 4: Product -->
+<div class="slide">
+    <h2><span class="accent">Product</span> Features</h2>
+    <div class="grid-3">
+        <div class="card">
+            <div class="icon">🌍</div>
+            <h3>50+ Languages</h3>
+            <p>Auto-detect browser language, respond natively. Visitors can switch languages mid-conversation.</p>
+        </div>
+        <div class="card">
+            <div class="icon">📋</div>
+            <h3>Lead Capture</h3>
+            <p>In-chat form collects name, email, phone. Deduplicates. Sends to CRM via webhook instantly.</p>
+        </div>
+        <div class="card">
+            <div class="icon">🎧</div>
+            <h3>Live Agent Handoff</h3>
+            <p>Real-time WebSocket chat. Typing indicators. Resolve notifications. Full context preserved.</p>
+        </div>
+        <div class="card">
+            <div class="icon">📚</div>
+            <h3>Knowledge Base (RAG)</h3>
+            <p>Upload PDFs, docs, FAQs. Vector-based retrieval gives accurate, grounded answers.</p>
+        </div>
+        <div class="card">
+            <div class="icon">📱</div>
+            <h3>WhatsApp + Web</h3>
+            <p>Same AI on website widget and WhatsApp Business. One knowledge base, every channel.</p>
+        </div>
+        <div class="card">
+            <div class="icon">📥</div>
+            <h3>CSV Export & Dashboard</h3>
+            <p>Manage leads, filter by status, export CSV. Analytics, conversations, and billing in one dashboard.</p>
+        </div>
+    </div>
+    <span class="brand-footer">Talkent Assist</span>
+    <span class="slide-number">4</span>
+</div>
+
+<!-- Slide 5: Market -->
+<div class="slide">
+    <h2>Market <span class="accent">Opportunity</span></h2>
+    <div class="grid-3" style="margin-bottom: 40px;">
+        <div class="stat-card">
+            <div class="number">$15.5B</div>
+            <div class="label">Global Chatbot Market (2028)</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">23.3%</div>
+            <div class="label">CAGR Growth Rate</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">400M+</div>
+            <div class="label">SMBs Worldwide</div>
+        </div>
+    </div>
+    <div class="grid-2">
+        <div>
+            <h3 style="margin-bottom: 16px;">Target Segments</h3>
+            <ul class="features-list">
+                <li>E-commerce stores (24/7 product Q&A)</li>
+                <li>SaaS companies (support automation)</li>
+                <li>Healthcare clinics (appointment booking)</li>
+                <li>Education institutes (admission queries)</li>
+                <li>Real estate agencies (lead qualification)</li>
+                <li>Agencies reselling to their clients</li>
+            </ul>
+        </div>
+        <div>
+            <h3 style="margin-bottom: 16px;">Why Now?</h3>
+            <ul class="features-list">
+                <li>GPT-4 made AI conversations human-quality</li>
+                <li>SMBs now expect AI tools at low cost</li>
+                <li>WhatsApp Business API now open to all</li>
+                <li>Remote-first businesses need async support</li>
+                <li>Multilingual demand growing with global e-commerce</li>
+            </ul>
+        </div>
+    </div>
+    <span class="brand-footer">Talkent Assist</span>
+    <span class="slide-number">5</span>
+</div>
+
+<!-- Slide 6: Business Model -->
+<div class="slide">
+    <h2>Business <span class="accent">Model</span></h2>
+    <p style="margin-bottom: 20px;">SaaS subscription with usage-based tiers. Freemium funnel → self-serve upgrades.</p>
+    
+    <table class="pricing-table">
+        <thead>
+            <tr>
+                <th>Plan</th>
+                <th>Price</th>
+                <th>Bots</th>
+                <th>Messages/mo</th>
+                <th>Key Features</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Free</strong></td>
+                <td>$0</td>
+                <td>1</td>
+                <td>500</td>
+                <td>Widget, multilingual, lead capture</td>
+            </tr>
+            <tr class="highlight">
+                <td><strong>Starter</strong></td>
+                <td>$15/mo</td>
+                <td>2</td>
+                <td>2,000</td>
+                <td>+ WhatsApp, live handoff, webhook</td>
+            </tr>
+            <tr>
+                <td><strong>Pro</strong></td>
+                <td>$45/mo</td>
+                <td>5</td>
+                <td>10,000</td>
+                <td>+ PDF upload, custom branding, analytics</td>
+            </tr>
+            <tr>
+                <td><strong>Enterprise</strong></td>
+                <td>$195/mo</td>
+                <td>50</td>
+                <td>100,000</td>
+                <td>+ API access, priority support</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="grid-3" style="margin-top: 30px;">
+        <div class="stat-card">
+            <div class="number">$540</div>
+            <div class="label">Avg Revenue Per User/Year (Target)</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">85%</div>
+            <div class="label">Gross Margin (AI API cost ~15%)</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">$0</div>
+            <div class="label">Customer Acquisition Cost (Freemium)</div>
+        </div>
+    </div>
+    <span class="brand-footer">Talkent Assist</span>
+    <span class="slide-number">6</span>
+</div>
+
+<!-- Slide 7: Competitive Advantage -->
+<div class="slide">
+    <h2>Why <span class="accent">Talkent Assist</span></h2>
+    <table class="pricing-table">
+        <thead>
+            <tr>
+                <th>Feature</th>
+                <th>Talkent Assist</th>
+                <th>Traditional Chatbots</th>
+                <th>Enterprise Solutions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Auto multilingual (50+ lang)</td><td><strong>✓ Built-in</strong></td><td>❌ Manual setup</td><td>✓ Expensive add-on</td></tr>
+            <tr><td>Lead capture + CRM webhook</td><td><strong>✓ Built-in</strong></td><td>❌ Not included</td><td>✓ Paid add-on</td></tr>
+            <tr><td>AI → Human handoff</td><td><strong>✓ Real-time</strong></td><td>❌ Not available</td><td>✓ Complex setup</td></tr>
+            <tr><td>Knowledge base (RAG)</td><td><strong>✓ PDF/URL/Text</strong></td><td>❌ Rule-based only</td><td>✓ Developer required</td></tr>
+            <tr><td>WhatsApp integration</td><td><strong>✓ Included</strong></td><td>❌ Separate tool</td><td>✓ Extra cost</td></tr>
+            <tr><td>Setup time</td><td><strong>60 seconds</strong></td><td>Hours</td><td>Days to weeks</td></tr>
+            <tr><td>Starting price</td><td><strong>₹0 (free tier)</strong></td><td>₹1,000+/mo</td><td>₹10,000+/mo</td></tr>
+        </tbody>
+    </table>
+    <div class="cta-box" style="margin-top: 30px;">
+        <h3>Our Uniqueness</h3>
+        <p>One-platform AI chatbot that auto-detects visitor language, captures leads, seamlessly hands off to human agents, and deploys in 3 lines of code — no technical skills needed.</p>
+    </div>
+    <span class="brand-footer">Talkent Assist</span>
+    <span class="slide-number">7</span>
+</div>
+
+<!-- Slide 8: Technology -->
+<div class="slide">
+    <h2><span class="accent">Technology</span> Stack</h2>
+    <div class="grid-2">
+        <div>
+            <h3 style="margin-bottom: 16px;">Architecture</h3>
+            <p style="margin-bottom: 20px;">Production-ready, scalable microservice architecture. Fully built in-house — no technology transfer.</p>
+            <div style="margin-top: 10px;">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">FastAPI</span>
+                <span class="tech-tag">PostgreSQL</span>
+                <span class="tech-tag">SQLAlchemy Async</span>
+                <span class="tech-tag">OpenAI GPT-4o</span>
+                <span class="tech-tag">RAG / Vector Search</span>
+                <span class="tech-tag">WebSocket</span>
+                <span class="tech-tag">Docker</span>
+                <span class="tech-tag">WhatsApp Cloud API</span>
+                <span class="tech-tag">Razorpay Payments</span>
+                <span class="tech-tag">httpx Webhooks</span>
+                <span class="tech-tag">Render Cloud</span>
+            </div>
+        </div>
+        <div>
+            <h3 style="margin-bottom: 16px;">Key Technical Moats</h3>
+            <ul class="features-list">
+                <li>RAG with chunking + embedding for accurate KB answers</li>
+                <li>Real-time WebSocket with REST polling fallback</li>
+                <li>Language detection at browser + message level</li>
+                <li>Semantic handoff detection (AI understands intent in any language)</li>
+                <li>Background webhook delivery (non-blocking)</li>
+                <li>Auto-migration system (zero-downtime deploys)</li>
+                <li>Multi-tenant architecture (isolated per customer)</li>
+            </ul>
+        </div>
+    </div>
+    <span class="brand-footer">Talkent Assist</span>
+    <span class="slide-number">8</span>
+</div>
+
+<!-- Slide 9: Roadmap -->
+<div class="slide">
+    <h2>Product <span class="accent">Roadmap</span></h2>
+    <div class="grid-2">
+        <div>
+            <h3 style="margin-bottom: 20px;">Completed ✅</h3>
+            <div class="timeline-item"><div class="dot done"></div><div><strong>AI Chatbot Engine</strong><p style="font-size:13px;">Custom personality, context memory, GPT-4o</p></div></div>
+            <div class="timeline-item"><div class="dot done"></div><div><strong>Knowledge Base (RAG)</strong><p style="font-size:13px;">PDF upload, text chunking, vector retrieval</p></div></div>
+            <div class="timeline-item"><div class="dot done"></div><div><strong>Web Widget + WhatsApp</strong><p style="font-size:13px;">Embeddable widget, WhatsApp Business API</p></div></div>
+            <div class="timeline-item"><div class="dot done"></div><div><strong>Live Agent Handoff</strong><p style="font-size:13px;">WebSocket + REST fallback, typing indicators</p></div></div>
+            <div class="timeline-item"><div class="dot done"></div><div><strong>Lead Capture + CRM Webhook</strong><p style="font-size:13px;">In-chat form, dedup, CSV export, HTTP webhook</p></div></div>
+            <div class="timeline-item"><div class="dot done"></div><div><strong>Multilingual Auto-Detection</strong><p style="font-size:13px;">50+ languages, browser locale + message detection</p></div></div>
+        </div>
+        <div>
+            <h3 style="margin-bottom: 20px;">Next Quarter 🚀</h3>
+            <div class="timeline-item"><div class="dot next"></div><div><strong>AI Training Studio</strong><p style="font-size:13px;">Users correct bot answers, feedback loop</p></div></div>
+            <div class="timeline-item"><div class="dot next"></div><div><strong>Appointment Booking</strong><p style="font-size:13px;">Google Calendar integration, availability check</p></div></div>
+            <div class="timeline-item"><div class="dot next"></div><div><strong>E-commerce Integration</strong><p style="font-size:13px;">Shopify/WooCommerce product recommendations</p></div></div>
+            <div class="timeline-item"><div class="dot next"></div><div><strong>Chat Analytics & Insights</strong><p style="font-size:13px;">Satisfaction scores, peak hours, top questions</p></div></div>
+            <div class="timeline-item"><div class="dot next"></div><div><strong>Multi-Channel Inbox</strong><p style="font-size:13px;">Unified WhatsApp + Web + Email in one screen</p></div></div>
+            <div class="timeline-item"><div class="dot next"></div><div><strong>White-Label / Reseller</strong><p style="font-size:13px;">Agencies resell under their own brand</p></div></div>
+        </div>
+    </div>
+    <span class="brand-footer">Talkent Assist</span>
+    <span class="slide-number">9</span>
+</div>
+
+<!-- Slide 10: The Ask -->
+<div class="slide">
+    <h2>The <span class="accent">Ask</span></h2>
+    <div class="grid-2" style="margin-bottom: 40px;">
+        <div>
+            <div class="stat-card" style="margin-bottom: 20px;">
+                <div class="number">$___</div>
+                <div class="label">Seed Funding Raise</div>
+            </div>
+            <h3 style="margin-bottom: 16px;">Use of Funds</h3>
+            <ul class="features-list">
+                <li>Product development (60%) — AI improvements, new integrations</li>
+                <li>Marketing & Growth (25%) — Content, SEO, paid acquisition</li>
+                <li>Infrastructure (10%) — Scaling servers, security</li>
+                <li>Operations (5%) — Legal, compliance</li>
+            </ul>
+        </div>
+        <div>
+            <h3 style="margin-bottom: 16px;">12-Month Goals</h3>
+            <ul class="features-list">
+                <li>1,000+ active businesses on platform</li>
+                <li>$15K+ MRR (Monthly Recurring Revenue)</li>
+                <li>Shopify App Store & WordPress plugin launch</li>
+                <li>SOC 2 compliance for enterprise customers</li>
+                <li>5-star marketplace ratings (Capterra, G2)</li>
+            </ul>
+            <div class="cta-box" style="margin-top: 24px;">
+                <h3>Live Product Demo</h3>
+                <p>chatbot-saas.onrender.com</p>
+            </div>
+        </div>
+    </div>
+    <span class="brand-footer">Talkent Assist</span>
+    <span class="slide-number">10</span>
+</div>
+
+<!-- Slide 11: Thank You -->
+<div class="slide slide-cover">
+    <h1>Thank You</h1>
+    <p class="tagline">Let's automate customer conversations — in every language.</p>
+    <p class="meta" style="margin-top: 30px;">
+        🌐 chatbot-saas.onrender.com<br>
+        📧 hello@talkentassist.com<br><br>
+        <em>Questions?</em>
+    </p>
+</div>
+
+</body>
+</html>

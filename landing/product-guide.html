@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talkent Assist — Product Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', -apple-system, sans-serif; color: #1a1a2e; line-height: 1.7; }
+        @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .no-print { display: none; } }
+        .page { max-width: 800px; margin: 0 auto; padding: 48px 40px; page-break-after: always; }
+        .page:last-child { page-break-after: auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 3px solid #667eea; }
+        .header h1 { font-size: 24px; color: #667eea; }
+        h2 { font-size: 19px; color: #1a1a2e; margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #e2e8f0; }
+        h3 { font-size: 15px; color: #334155; margin: 16px 0 6px; }
+        p, li { font-size: 13px; color: #475569; }
+        ul { padding-left: 20px; margin: 8px 0; }
+        li { margin-bottom: 4px; }
+        .highlight { background: #f0f4ff; border-left: 4px solid #667eea; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+        .highlight p { font-size: 13px; color: #334155; }
+        .step { display: flex; gap: 16px; margin: 16px 0; padding: 16px; background: #f8f9fa; border-radius: 10px; }
+        .step-num { width: 36px; height: 36px; background: #667eea; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+        .step-content h4 { font-size: 14px; color: #1a1a2e; margin-bottom: 2px; }
+        .step-content p { font-size: 12px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; }
+        th { background: #f1f5f9; padding: 8px 10px; text-align: left; font-weight: 600; }
+        td { padding: 7px 10px; border-bottom: 1px solid #e2e8f0; }
+        .badge { display: inline-block; padding: 3px 8px; background: #667eea; color: #fff; border-radius: 4px; font-size: 10px; font-weight: 600; }
+        .print-btn { position: fixed; top: 20px; right: 20px; padding: 10px 20px; background: #667eea; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; z-index: 100; }
+    </style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()">📄 Download PDF</button>
+
+<!-- PAGE 1 -->
+<div class="page">
+    <div class="header">
+        <div style="display:flex;align-items:center;gap:12px">
+            <img src="https://aiprojects-p9n2.onrender.com/app/assets/talkent.png" alt="Talkent Assist" style="height:36px;width:auto" />
+            <h1 style="margin:0">Product Guide</h1>
+        </div>
+        <span style="font-size:11px;color:#94a3b8">v1.1 | July 2026</span>
+    </div>
+
+    <div class="highlight" style="background:#e0f2fe;border-left-color:#0284c7;">
+        <p><strong>🆕 What's New (July 2026):</strong> Real-time Live Chat with instant agent handoff • Enhanced website scraper with better content extraction • WhatsApp Business API integration • Improved duplicate message handling for seamless conversations</p>
+    </div>
+
+    <h2>What is Talkent Assist?</h2>
+    <p>Talkent Assist is an AI-powered chatbot platform that helps businesses automate customer conversations, capture leads, and provide 24/7 support across websites and WhatsApp — in 50+ languages.</p>
+
+    <div class="highlight">
+        <p><strong>One sentence:</strong> "Paste your website URL and get a fully trained AI chatbot live on your site in 60 seconds — no coding required."</p>
+    </div>
+
+    <h2>How It Works</h2>
+    <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+            <h4>Sign Up & Paste Your Website URL</h4>
+            <p>Create a free account. Enter your website URL — our AI automatically crawls up to 20 pages and learns about your business, products, and services.</p>
+        </div>
+    </div>
+    <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+            <h4>Customize Your Bot</h4>
+            <p>Choose your industry template (e-commerce, real estate, SaaS, etc.), set brand colors, welcome message, and personality. Upload additional PDFs or docs for deeper training.</p>
+        </div>
+    </div>
+    <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+            <h4>Install & Go Live</h4>
+            <p>Copy 3 lines of code, or use our auto-generated WordPress plugin / Shopify snippet. Connect WhatsApp if needed. Your bot is now live — answering visitors 24/7.</p>
+        </div>
+    </div>
+    <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+            <h4>Capture Leads & Get Notified</h4>
+            <p>Bot captures visitor name, email, and phone during conversation. You receive instant email alerts for every new lead. View all leads in your dashboard or export as CSV.</p>
+        </div>
+    </div>
+
+    <h2>Complete Feature List</h2>
+    <table>
+        <thead>
+            <tr><th>Feature</th><th>Description</th><th>Available In</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><strong>Website URL Scraper</strong></td><td>Auto-train bot from any website URL (crawls up to 20 pages)</td><td>All plans</td></tr>
+            <tr><td><strong>Multilingual AI</strong></td><td>Auto-detect & respond in 50+ languages</td><td>All plans</td></tr>
+            <tr><td><strong>Lead Capture</strong></td><td>Collect name, email, phone in-chat</td><td>All plans</td></tr>
+            <tr><td><strong>Email Notifications</strong></td><td>Instant email for new leads & handoff requests</td><td>All plans</td></tr>
+            <tr><td><strong>Web Chat Widget</strong></td><td>Embeddable widget with custom colors & branding</td><td>All plans</td></tr>
+            <tr><td><strong>Live Demo Chat</strong></td><td>Test before signup — live demo on landing page</td><td>All plans</td></tr>
+            <tr><td><strong>WhatsApp Integration</strong></td><td>Connect WhatsApp Business number</td><td>Starter+</td></tr>
+            <tr><td><strong>Live Agent Handoff</strong></td><td>Real-time WebSocket chat with human agents, seamless AI-to-agent transitions</td><td>Starter+</td></tr>
+            <tr><td><strong>CRM Webhook</strong></td><td>Send leads to Zapier, HubSpot, Salesforce</td><td>Starter+</td></tr>
+            <tr><td><strong>WordPress Plugin</strong></td><td>Auto-generated PHP plugin for one-click install</td><td>Starter+</td></tr>
+            <tr><td><strong>Shopify Install</strong></td><td>Copy-paste Liquid snippet</td><td>Pro+</td></tr>
+            <tr><td><strong>RAG Knowledge Base</strong></td><td>Upload PDFs, docs, FAQs for accurate answers</td><td>Pro+</td></tr>
+            <tr><td><strong>KB-Only Mode</strong></td><td>Restrict bot to answer only from knowledge base (no hallucination)</td><td>Pro+</td></tr>
+            <tr><td><strong>AI Model Selection</strong></td><td>Choose GPT-4o-mini (fast) or GPT-4o (powerful)</td><td>Pro+</td></tr>
+            <tr><td><strong>Analytics Dashboard</strong></td><td>Conversations, messages, leads, daily trends</td><td>All plans</td></tr>
+            <tr><td><strong>Daily Email Reports</strong></td><td>Automated performance summary</td><td>Pro+</td></tr>
+            <tr><td><strong>Lead Export (CSV)</strong></td><td>Download all leads as spreadsheet</td><td>Pro+</td></tr>
+            <tr><td><strong>Custom Branding</strong></td><td>Widget colors, title, avatar customization</td><td>Pro+</td></tr>
+            <tr><td><strong>API Access</strong></td><td>Full REST API for custom integrations</td><td>Business+</td></tr>
+            <tr><td><strong>Referral Program</strong></td><td>Earn bonus messages by referring others</td><td>All plans</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+    <div class="header">
+        <div style="display:flex;align-items:center;gap:12px">
+            <img src="https://aiprojects-p9n2.onrender.com/app/assets/talkent.png" alt="Talkent Assist" style="height:36px;width:auto" />
+            <h1 style="margin:0">Product Guide</h1>
+        </div>
+        <span style="font-size:11px;color:#94a3b8">Page 2</span>
+    </div>
+
+    <h2>Platform Integrations</h2>
+    <table>
+        <thead>
+            <tr><th>Platform</th><th>How</th><th>Setup Time</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Any Website (HTML)</td><td>3 lines of embed code</td><td>30 seconds</td></tr>
+            <tr><td>WordPress</td><td>Auto-generated plugin (download & activate)</td><td>1 minute</td></tr>
+            <tr><td>Shopify</td><td>Paste snippet in theme.liquid</td><td>1 minute</td></tr>
+            <tr><td>Wix / Squarespace</td><td>Custom code block with embed</td><td>2 minutes</td></tr>
+            <tr><td>WhatsApp Business</td><td>Connect via Meta Business API</td><td>5 minutes</td></tr>
+            <tr><td>Zapier / Make.com</td><td>Webhook URL for lead events</td><td>3 minutes</td></tr>
+            <tr><td>HubSpot / Salesforce</td><td>Via webhook or Zapier</td><td>5 minutes</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Ideal Customer Profile</h2>
+    <table>
+        <thead>
+            <tr><th>Segment</th><th>Company Size</th><th>Pain Point</th><th>Recommended Plan</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Solo entrepreneur</td><td>1 person</td><td>Can't answer visitors 24/7</td><td>Free / Starter</td></tr>
+            <tr><td>Small business</td><td>2-10 people</td><td>Missing leads, no live chat</td><td>Starter ₹999</td></tr>
+            <tr><td>Growing company</td><td>10-50 people</td><td>Support ticket overload</td><td>Pro ₹2,999</td></tr>
+            <tr><td>Scaling company</td><td>50-200 people</td><td>Needs API & high volume</td><td>Business ₹7,999</td></tr>
+            <tr><td>Agency / High-volume</td><td>Any size</td><td>Needs maximum capacity</td><td>Enterprise ₹14,999</td></tr>
+            <tr><td>E-commerce store</td><td>Any size</td><td>Cart abandonment, FAQ queries</td><td>Starter / Pro</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Sales Talking Points</h2>
+    <div class="highlight">
+        <p>Use these when pitching to potential customers:</p>
+    </div>
+    <ul>
+        <li><strong>"Paste your URL, bot is ready in 60 seconds"</strong> — fastest setup in the market</li>
+        <li><strong>"Starts at ₹0 — free forever"</strong> — no risk to try</li>
+        <li><strong>"50+ languages, auto-detected"</strong> — works for any Indian business (Hindi, Tamil, Telugu, etc.)</li>
+        <li><strong>"Get email alerts for every lead"</strong> — never miss a potential customer</li>
+        <li><strong>"Works on WhatsApp"</strong> — meet customers where they already are</li>
+        <li><strong>"10x ROI"</strong> — ₹999/month bot captures leads worth ₹10,000+ in revenue</li>
+        <li><strong>"No coding needed"</strong> — anyone can set up, even non-technical business owners</li>
+        <li><strong>"Your data is private"</strong> — knowledge stays on your account, not shared</li>
+    </ul>
+
+    <h2>Objection Handling</h2>
+    <table>
+        <thead>
+            <tr><th>Objection</th><th>Response</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>"I already have a chatbot"</td><td>"Does it auto-train from your website URL? Does it work in 50+ languages? Can you get email alerts for leads? Try our free plan — you'll see the difference."</td></tr>
+            <tr><td>"It's too expensive"</td><td>"₹999/month is ₹33/day. If your bot captures even 1 lead per week that converts, you've made 10x your money back."</td></tr>
+            <tr><td>"Will it give wrong answers?"</td><td>"The bot only answers from YOUR data — your website and docs. It never makes things up. If it can't answer, it asks to connect to a human."</td></tr>
+            <tr><td>"I'm not technical"</td><td>"No coding needed. Paste URL → bot is trained. Copy embed code → bot is live. Takes 60 seconds."</td></tr>
+            <tr><td>"What if I want to cancel?"</td><td>"No lock-in. Cancel anytime. Your free plan stays active forever."</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Next Steps for Sales Team</h2>
+    <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+            <h4>Demo the product live</h4>
+            <p>Go to the landing page → Show the live demo → Create a bot from the client's own URL</p>
+        </div>
+    </div>
+    <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+            <h4>Help them install on their site</h4>
+            <p>Share the embed code or WordPress plugin. Get it live on their site in the meeting itself.</p>
+        </div>
+    </div>
+    <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+            <h4>Follow up after 3 days</h4>
+            <p>"How many leads did your bot capture? Ready to upgrade for WhatsApp and more messages?"</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

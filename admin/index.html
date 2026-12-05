@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talkent Assist - Super Admin</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+
+        /* Auth */
+        .auth-screen { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #0f172a; }
+        .auth-card { background: #1e293b; padding: 40px; border-radius: 16px; width: 380px; text-align: center; }
+        .auth-card h1 { font-size: 24px; margin-bottom: 8px; }
+        .auth-card p { color: #64748b; font-size: 14px; margin-bottom: 24px; }
+        .auth-card input { width: 100%; padding: 12px 16px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: #e2e8f0; font-size: 14px; margin-bottom: 12px; outline: none; }
+        .auth-card input:focus { border-color: #6366f1; }
+        .error { color: #f87171; font-size: 13px; margin-top: 8px; }
+
+        /* Layout */
+        .admin-layout { display: flex; min-height: 100vh; }
+        .sidebar { width: 240px; background: #1e293b; padding: 20px 0; flex-shrink: 0; border-right: 1px solid #334155; }
+        .sidebar .logo { font-size: 18px; font-weight: 800; padding: 0 20px 20px; border-bottom: 1px solid #334155; }
+        .sidebar .logo span { color: #f87171; }
+        .sidebar nav { padding: 16px 0; }
+        .sidebar nav a { display: flex; align-items: center; gap: 10px; padding: 10px 20px; color: #94a3b8; text-decoration: none; font-size: 14px; transition: all 0.2s; cursor: pointer; }
+        .sidebar nav a:hover, .sidebar nav a.active { background: #334155; color: white; }
+        .sidebar-footer { position: fixed; bottom: 0; width: 240px; padding: 16px 20px; border-top: 1px solid #334155; background: #1e293b; }
+        .sidebar-footer small { color: #64748b; font-size: 12px; }
+        .sidebar-footer button { background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 12px; margin-top: 4px; }
+        .sidebar-footer button:hover { color: white; }
+
+        .main { flex: 1; padding: 32px; overflow-y: auto; }
+        .main h1 { font-size: 24px; font-weight: 700; margin-bottom: 24px; }
+
+        /* Cards & Stats */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
+        .stat-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; }
+        .stat-card h3 { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .stat-card .value { font-size: 28px; font-weight: 800; color: white; }
+        .stat-card .sub { font-size: 12px; color: #22c55e; margin-top: 4px; }
+
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+        .card h2 { font-size: 16px; font-weight: 700; margin-bottom: 16px; color: white; }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th { text-align: left; padding: 10px 12px; color: #64748b; border-bottom: 1px solid #334155; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; }
+        td { padding: 10px 12px; border-bottom: 1px solid #1e293b; }
+        tr:hover td { background: #1e293b; }
+        .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+        .badge-free { background: #334155; color: #94a3b8; }
+        .badge-starter { background: #1e3a5f; color: #60a5fa; }
+        .badge-pro { background: #3b1f6e; color: #a78bfa; }
+        .badge-enterprise { background: #422006; color: #fbbf24; }
+        .badge-active { background: #14532d; color: #4ade80; }
+        .badge-inactive { background: #450a0a; color: #f87171; }
+        .badge-admin { background: #4c1d95; color: #c4b5fd; }
+
+        /* Buttons */
+        .btn { padding: 6px 14px; border-radius: 6px; border: none; font-size: 12px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+        .btn-primary { background: #6366f1; color: white; }
+        .btn-primary:hover { background: #4f46e5; }
+        .btn-sm { padding: 4px 10px; font-size: 11px; }
+        .btn-danger { background: #dc2626; color: white; }
+        .btn-danger:hover { background: #b91c1c; }
+        .btn-outline { background: transparent; border: 1px solid #334155; color: #94a3b8; }
+        .btn-outline:hover { border-color: #6366f1; color: #6366f1; }
+
+        /* Page view details */
+        .pv-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 13px; }
+        .pv-detail dt { color: #64748b; }
+        .pv-detail dd { color: #e2e8f0; word-break: break-all; }
+
+        /* Analytics bars */
+        .bar-list { list-style: none; }
+        .bar-item { margin-bottom: 8px; }
+        .bar-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+        .bar-track { height: 6px; background: #334155; border-radius: 3px; overflow: hidden; }
+        .bar-fill { height: 100%; background: #6366f1; border-radius: 3px; transition: width 0.5s; }
+
+        /* Pagination */
+        .pagination { display: flex; gap: 8px; margin-top: 16px; align-items: center; }
+        .pagination button { padding: 6px 12px; }
+
+        /* Modal */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; align-items: center; justify-content: center; }
+        .modal.open { display: flex; }
+        .modal-content { background: #1e293b; border-radius: 12px; padding: 24px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .modal-header h2 { font-size: 18px; color: white; }
+        .modal-close { background: none; border: none; color: #64748b; font-size: 20px; cursor: pointer; }
+
+        /* Filter bar */
+        .filter-bar { display: flex; gap: 12px; margin-bottom: 16px; align-items: center; }
+        .filter-bar input, .filter-bar select { padding: 8px 12px; background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #e2e8f0; font-size: 13px; outline: none; }
+        .filter-bar input:focus, .filter-bar select:focus { border-color: #6366f1; }
+
+        .section { display: none; }
+        .section.active { display: block; }
+    </style>
+</head>
+<body>
+
+<!-- Auth Screen -->
+<div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+        <h1>🔐 Super Admin</h1>
+        <p>Sign in with your admin account</p>
+        <input type="email" id="admin-email" placeholder="Admin email" />
+        <input type="password" id="admin-password" placeholder="Password" />
+        <button class="btn btn-primary" style="width:100%;padding:12px" onclick="adminLogin()">Sign In</button>
+        <div id="auth-error" class="error" style="display:none"></div>
+    </div>
+</div>
+
+<!-- Admin Layout -->
+<div id="admin-app" class="admin-layout" style="display:none">
+    <aside class="sidebar">
+        <div class="logo">🤖 Talkent Assist <span>Admin</span></div>
+        <nav>
+            <a onclick="showTab('dashboard')" class="active" data-tab="dashboard">📊 Dashboard</a>
+            <a onclick="showTab('customers')" data-tab="customers">👥 Customers</a>
+            <a onclick="showTab('pageviews')" data-tab="pageviews">👁 Page Views</a>
+            <a onclick="showTab('analytics')" data-tab="analytics">📈 Analytics</a>
+        </nav>
+        <div class="sidebar-footer">
+            <small id="admin-email-display"></small><br>
+            <button onclick="adminLogout()">← Sign Out</button>
+        </div>
+    </aside>
+
+    <div class="main">
+        <!-- Dashboard -->
+        <div id="tab-dashboard" class="section active">
+            <h1>Dashboard</h1>
+            <div class="stats-grid" id="stats-grid"></div>
+            <div class="card">
+                <h2>Plan Distribution</h2>
+                <ul id="plan-dist" class="bar-list"></ul>
+            </div>
+        </div>
+
+        <!-- Customers -->
+        <div id="tab-customers" class="section">
+            <h1>Customers</h1>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr><th>Email</th><th>Company</th><th>Plan</th><th>Bots</th><th>Messages</th><th>Status</th><th>Joined</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody id="customers-tbody"></tbody>
+                </table>
+                <div class="pagination" id="customers-pagination"></div>
+            </div>
+        </div>
+
+        <!-- Page Views -->
+        <div id="tab-pageviews" class="section">
+            <h1>Page Views</h1>
+            <div class="filter-bar">
+                <input type="text" id="pv-filter-path" placeholder="Filter by path..." />
+                <button class="btn btn-outline" onclick="loadPageViews(1)">Search</button>
+            </div>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr><th>Time</th><th>Hostname</th><th>Page</th><th>IP Address</th><th>Location</th><th>Device</th><th>Browser</th><th>OS</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="pv-tbody"></tbody>
+                </table>
+                <div class="pagination" id="pv-pagination"></div>
+            </div>
+        </div>
+
+        <!-- Analytics -->
+        <div id="tab-analytics" class="section">
+            <h1>Analytics</h1>
+            <div class="filter-bar">
+                <select id="analytics-days" onchange="loadAnalytics()">
+                    <option value="7">Last 7 days</option>
+                    <option value="14">Last 14 days</option>
+                    <option value="30" selected>Last 30 days</option>
+                    <option value="90">Last 90 days</option>
+                </select>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Unique Visitors</h3>
+                    <div class="value" id="unique-visitors">0</div>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+                <div class="card">
+                    <h2>Top Pages</h2>
+                    <ul id="top-pages" class="bar-list"></ul>
+                </div>
+                <div class="card">
+                    <h2>Browsers</h2>
+                    <ul id="browser-stats" class="bar-list"></ul>
+                </div>
+                <div class="card">
+                    <h2>Devices</h2>
+                    <ul id="device-stats" class="bar-list"></ul>
+                </div>
+                <div class="card">
+                    <h2>Operating Systems</h2>
+                    <ul id="os-stats" class="bar-list"></ul>
+                </div>
+            </div>
+            <div class="card">
+                <h2>Top Referers</h2>
+                <ul id="referer-stats" class="bar-list"></ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Customer Detail Modal -->
+<div id="customer-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Customer Detail</h2>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div id="customer-detail"></div>
+    </div>
+</div>
+
+<script>
+const API = window.location.origin + "/api";
+let token = localStorage.getItem("admin_token");
+let adminUser = null;
+
+function headers() { return { "Content-Type": "application/json", Authorization: `Bearer ${token}` }; }
+
+async function api(path) {
+    const res = await fetch(`${API}${path}`, { headers: headers() });
+    if (res.status === 401 || res.status === 403) { adminLogout(); throw new Error("Unauthorized"); }
+    return res.json();
+}
+
+async function apiPost(path) {
+    const res = await fetch(`${API}${path}`, { method: "POST", headers: headers() });
+    if (res.status === 401 || res.status === 403) { adminLogout(); throw new Error("Unauthorized"); }
+    return res.json();
+}
+
+// ---- Auth ----
+async function adminLogin() {
+    const email = document.getElementById("admin-email").value;
+    const password = document.getElementById("admin-password").value;
+    try {
+        const res = await fetch(`${API}/auth/login`, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!data.access_token) throw new Error(data.detail || "Login failed");
+
+        // Check if admin
+        token = data.access_token;
+        const me = await fetch(`${API}/auth/me`, { headers: headers() }).then(r => r.json());
+        if (!me.is_admin) {
+            token = null;
+            throw new Error("Not an admin account");
+        }
+
+        localStorage.setItem("admin_token", token);
+        adminUser = me;
+        showAdmin();
+    } catch (e) {
+        document.getElementById("auth-error").textContent = e.message;
+        document.getElementById("auth-error").style.display = "block";
+    }
+}
+
+function adminLogout() {
+    localStorage.removeItem("admin_token");
+    token = null;
+    adminUser = null;
+    document.getElementById("admin-app").style.display = "none";
+    document.getElementById("auth-screen").style.display = "flex";
+}
+
+async function showAdmin() {
+    document.getElementById("auth-screen").style.display = "none";
+    document.getElementById("admin-app").style.display = "flex";
+
+    if (!adminUser) {
+        try {
+            const me = await fetch(`${API}/auth/me`, { headers: headers() }).then(r => r.json());
+            if (!me.is_admin) { adminLogout(); return; }
+            adminUser = me;
+        } catch { adminLogout(); return; }
+    }
+    document.getElementById("admin-email-display").textContent = adminUser.email;
+    loadDashboard();
+}
+
+// ---- Tabs ----
+function showTab(name) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.getElementById(`tab-${name}`).classList.add("active");
+    document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+    document.querySelector(`[data-tab="${name}"]`).classList.add("active");
+
+    if (name === "dashboard") loadDashboard();
+    if (name === "customers") loadCustomers(1);
+    if (name === "pageviews") loadPageViews(1);
+    if (name === "analytics") loadAnalytics();
+}
+
+// ---- Dashboard ----
+async function loadDashboard() {
+    try {
+        const s = await api("/admin/stats");
+        document.getElementById("stats-grid").innerHTML = `
+            <div class="stat-card"><h3>Total Users</h3><div class="value">${s.total_users}</div><div class="sub">+${s.users_today} today</div></div>
+            <div class="stat-card"><h3>Total Bots</h3><div class="value">${s.total_bots}</div></div>
+            <div class="stat-card"><h3>Conversations</h3><div class="value">${s.total_conversations}</div></div>
+            <div class="stat-card"><h3>Total Messages</h3><div class="value">${s.total_messages}</div></div>
+            <div class="stat-card"><h3>Views Today</h3><div class="value">${s.page_views_today}</div></div>
+            <div class="stat-card"><h3>Views This Week</h3><div class="value">${s.page_views_week}</div></div>
+            <div class="stat-card"><h3>Views This Month</h3><div class="value">${s.page_views_month}</div></div>
+            <div class="stat-card"><h3>New Users (7d)</h3><div class="value">${s.users_this_week}</div></div>
+        `;
+        const plans = s.plan_distribution;
+        const total = Object.values(plans).reduce((a, b) => a + b, 0) || 1;
+        document.getElementById("plan-dist").innerHTML = Object.entries(plans).map(([k, v]) =>
+            `<li class="bar-item"><div class="bar-label"><span>${k}</span><span>${v}</span></div><div class="bar-track"><div class="bar-fill" style="width:${(v/total*100)}%"></div></div></li>`
+        ).join("");
+    } catch (e) { console.error(e); }
+}
+
+// ---- Customers ----
+async function loadCustomers(page) {
+    try {
+        const data = await api(`/admin/customers?page=${page}&limit=25`);
+        document.getElementById("customers-tbody").innerHTML = data.customers.map(c => `
+            <tr>
+                <td><a href="#" onclick="viewCustomer('${c.id}')" style="color:#818cf8">${esc(c.email)}</a>${c.is_admin ? ' <span class="badge badge-admin">ADMIN</span>' : ''}</td>
+                <td>${esc(c.company_name || '-')}</td>
+                <td><span class="badge badge-${c.plan}">${c.plan}</span></td>
+                <td>${c.bot_count}</td>
+                <td>${c.messages_used} / ${c.messages_limit}</td>
+                <td><span class="badge ${c.is_active ? 'badge-active' : 'badge-inactive'}">${c.is_active ? 'Active' : 'Disabled'}</span></td>
+                <td>${formatDate(c.created_at)}</td>
+                <td>
+                    <button class="btn btn-sm ${c.is_active ? 'btn-danger' : 'btn-primary'}" onclick="toggleActive('${c.id}')">${c.is_active ? 'Disable' : 'Enable'}</button>
+                </td>
+            </tr>
+        `).join("");
+
+        const totalPages = Math.ceil(data.total / data.limit);
+        document.getElementById("customers-pagination").innerHTML = `
+            <button class="btn btn-outline btn-sm" ${page <= 1 ? 'disabled' : ''} onclick="loadCustomers(${page-1})">← Prev</button>
+            <span style="font-size:13px;color:#64748b">Page ${page} of ${totalPages} (${data.total} total)</span>
+            <button class="btn btn-outline btn-sm" ${page >= totalPages ? 'disabled' : ''} onclick="loadCustomers(${page+1})">Next →</button>
+        `;
+    } catch (e) { console.error(e); }
+}
+
+async function viewCustomer(id) {
+    try {
+        const c = await api(`/admin/customers/${id}`);
+        document.getElementById("customer-detail").innerHTML = `
+            <dl class="pv-detail" style="margin-bottom:16px">
+                <dt>Email</dt><dd>${esc(c.email)}</dd>
+                <dt>Company</dt><dd>${esc(c.company_name || '-')}</dd>
+                <dt>Plan</dt><dd><span class="badge badge-${c.plan}">${c.plan}</span></dd>
+                <dt>Status</dt><dd>${c.is_active ? '✅ Active' : '❌ Disabled'}</dd>
+                <dt>Joined</dt><dd>${formatDate(c.created_at)}</dd>
+                <dt>Bots</dt><dd>${c.bots_used} / ${c.bots_limit}</dd>
+                <dt>Messages</dt><dd>${c.messages_used} / ${c.messages_limit}</dd>
+                <dt>Conversations</dt><dd>${c.total_conversations}</dd>
+            </dl>
+            <h3 style="font-size:14px;margin-bottom:8px;color:white">Bots (${c.bots.length})</h3>
+            ${c.bots.length ? `<table><thead><tr><th>Name</th><th>Model</th><th>WhatsApp</th><th>Created</th></tr></thead><tbody>
+                ${c.bots.map(b => `<tr><td>${esc(b.name)}</td><td>${b.model}</td><td>${b.whatsapp_connected ? '✅' : '—'}</td><td>${formatDate(b.created_at)}</td></tr>`).join("")}
+            </tbody></table>` : '<p style="color:#64748b;font-size:13px">No bots created</p>'}
+            <div style="margin-top:16px;display:flex;gap:8px">
+                <button class="btn btn-sm ${c.is_active ? 'btn-danger' : 'btn-primary'}" onclick="toggleActive('${c.id}');closeModal()">${c.is_active ? 'Disable Account' : 'Enable Account'}</button>
+                ${!c.is_admin ? `<button class="btn btn-sm btn-outline" onclick="makeAdmin('${c.id}')">Make Admin</button>` : ''}
+            </div>
+        `;
+        document.getElementById("customer-modal").classList.add("open");
+    } catch (e) { console.error(e); }
+}
+
+function closeModal() { document.getElementById("customer-modal").classList.remove("open"); }
+
+async function toggleActive(id) {
+    await apiPost(`/admin/customers/${id}/toggle-active`);
+    loadCustomers(1);
+}
+
+async function makeAdmin(id) {
+    if (!confirm("Make this user an admin?")) return;
+    await apiPost(`/admin/customers/${id}/make-admin`);
+    closeModal();
+    loadCustomers(1);
+}
+
+// ---- Page Views ----
+async function loadPageViews(page) {
+    try {
+        const pathFilter = document.getElementById("pv-filter-path").value;
+        let url = `/admin/page-views?page=${page}&limit=50`;
+        if (pathFilter) url += `&path=${encodeURIComponent(pathFilter)}`;
+
+        const data = await api(url);
+        document.getElementById("pv-tbody").innerHTML = data.views.map(v => `
+            <tr>
+                <td style="white-space:nowrap">${formatTime(v.created_at)}</td>
+                <td style="font-size:12px">${esc(v.hostname || '—')}</td>
+                <td>${esc(v.path)}</td>
+                <td style="font-family:monospace;font-size:12px">${v.ip_address}</td>
+                <td>${v.country || v.city ? `${v.city || ''}${v.city && v.country ? ', ' : ''}${v.country || ''}` : '<span style="color:#64748b">—</span>'}</td>
+                <td>${v.device_type || '—'}</td>
+                <td>${v.browser || '—'}</td>
+                <td>${v.os || '—'}</td>
+                <td>${v.status_code}</td>
+            </tr>
+        `).join("");
+
+        const totalPages = Math.ceil(data.total / data.limit);
+        document.getElementById("pv-pagination").innerHTML = `
+            <button class="btn btn-outline btn-sm" ${page <= 1 ? 'disabled' : ''} onclick="loadPageViews(${page-1})">← Prev</button>
+            <span style="font-size:13px;color:#64748b">Page ${page} of ${totalPages} (${data.total} total)</span>
+            <button class="btn btn-outline btn-sm" ${page >= totalPages ? 'disabled' : ''} onclick="loadPageViews(${page+1})">Next →</button>
+        `;
+    } catch (e) { console.error(e); }
+}
+
+// ---- Analytics ----
+async function loadAnalytics() {
+    try {
+        const days = document.getElementById("analytics-days").value;
+        const data = await api(`/admin/page-views/analytics?days=${days}`);
+
+        document.getElementById("unique-visitors").textContent = data.unique_visitors;
+
+        renderBarList("top-pages", data.top_pages.map(p => ({ label: p.path, value: p.views })));
+        renderBarList("browser-stats", data.browsers.map(b => ({ label: b.name, value: b.count })));
+        renderBarList("device-stats", data.devices.map(d => ({ label: d.type, value: d.count })));
+        renderBarList("os-stats", data.os.map(o => ({ label: o.name, value: o.count })));
+        renderBarList("referer-stats", data.top_referers.map(r => ({ label: r.url || 'Direct', value: r.count })));
+    } catch (e) { console.error(e); }
+}
+
+function renderBarList(elementId, items) {
+    const max = Math.max(...items.map(i => i.value), 1);
+    document.getElementById(elementId).innerHTML = items.length ? items.map(i =>
+        `<li class="bar-item"><div class="bar-label"><span>${esc(i.label)}</span><span>${i.value}</span></div><div class="bar-track"><div class="bar-fill" style="width:${(i.value/max*100)}%"></div></div></li>`
+    ).join("") : '<li style="color:#64748b;font-size:13px">No data yet</li>';
+}
+
+// ---- Helpers ----
+function esc(t) { const d = document.createElement("div"); d.textContent = t || ""; return d.innerHTML; }
+function formatDate(d) { return d ? new Date(d).toLocaleDateString() : '—'; }
+function formatTime(d) { if (!d) return '—'; const dt = new Date(d); return dt.toLocaleDateString() + ' ' + dt.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); }
+
+// Check is_admin field in /auth/me response
+async function checkMe() {
+    try {
+        const res = await fetch(`${API}/auth/me`, { headers: headers() });
+        if (!res.ok) return null;
+        return await res.json();
+    } catch { return null; }
+}
+
+// Init
+(async () => {
+    if (token) {
+        const me = await checkMe();
+        if (me && me.is_admin) { adminUser = me; showAdmin(); }
+        else adminLogout();
+    }
+})();
+</script>
+</body>
+</html>

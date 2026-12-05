@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Talkent Assist — Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: 'Inter', 'Segoe UI', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .poster {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+    /* Set here, not just on body, so it still applies inside the SVG foreignObject used for PNG export. */
+    font-family: 'Inter', 'Segoe UI', -apple-system, sans-serif;
+    background: linear-gradient(135deg, #312e81 0%, #4338ca 32%, #5b52d9 62%, #7c3aed 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 68px 72px 60px;
+  }
+
+  /* Depth layers */
+  .blob { position: absolute; border-radius: 50%; filter: blur(90px); z-index: 0; }
+  .blob-1 { width: 520px; height: 520px; background: #818cf8; top: -180px; right: -140px; opacity: 0.45; }
+  .blob-2 { width: 460px; height: 460px; background: #22d3ee; bottom: -200px; left: -150px; opacity: 0.22; }
+  .blob-3 { width: 340px; height: 340px; background: #c084fc; top: 40%; right: -160px; opacity: 0.25; }
+
+  .texture {
+    position: absolute; inset: 0; z-index: 1;
+    background-image: radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .vignette {
+    position: absolute; inset: 0; z-index: 1;
+    background: radial-gradient(115% 85% at 50% 0%, transparent 45%, rgba(15,23,42,0.42) 100%);
+  }
+
+  .layer { position: relative; z-index: 2; }
+
+  /* Brand */
+  .brand { display: flex; align-items: center; gap: 20px; }
+  /* Logo already contains the wordmark; render solid white for contrast on the gradient. */
+  .brand img {
+    height: 104px; width: auto;
+    margin: -26px 0 -30px -20px;
+    filter: brightness(0) invert(1) drop-shadow(0 6px 16px rgba(0,0,0,0.28));
+  }
+  .brand .divider { width: 1px; height: 32px; background: rgba(255,255,255,0.3); }
+  .brand .kicker {
+    font-size: 13px; font-weight: 700; letter-spacing: 2.6px;
+    text-transform: uppercase; color: rgba(255,255,255,0.78);
+  }
+
+  /* Headline */
+  .headline {
+    margin-top: 46px;
+    font-size: 62px;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -1.6px;
+    max-width: 900px;
+  }
+  .headline .accent {
+    background: linear-gradient(92deg, #fde047 0%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    margin-top: 22px;
+    font-size: 22px;
+    line-height: 1.5;
+    max-width: 830px;
+    color: rgba(255,255,255,0.86);
+    font-weight: 400;
+  }
+
+  /* Stats */
+  .stats { margin-top: 32px; display: flex; gap: 16px; }
+  .stat {
+    flex: 1;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.20);
+    border-radius: 18px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .stat .num {
+    font-size: 32px; font-weight: 800; letter-spacing: -0.8px; line-height: 1;
+  }
+  .stat .label {
+    font-size: 13px; margin-top: 7px; font-weight: 500;
+    color: rgba(255,255,255,0.72); letter-spacing: 0.3px;
+  }
+
+  /* Features */
+  .features {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .feature { display: flex; align-items: center; gap: 14px; }
+  .feature .icon {
+    width: 46px; height: 46px; flex-shrink: 0;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.24);
+    border-radius: 13px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .feature .icon svg {
+    width: 23px; height: 23px;
+    stroke: #fff; stroke-width: 1.9;
+    fill: none; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .feature .text {
+    font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.2px;
+  }
+
+  /* Contact strip */
+  .contact {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: rgba(34,197,94,0.16);
+    border: 1px solid rgba(74,222,128,0.42);
+    border-radius: 16px;
+    padding: 18px 26px;
+  }
+  .contact .ico {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: #25d366;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px rgba(37,211,102,0.35);
+  }
+  .contact .ico svg { width: 27px; height: 27px; fill: #fff; }
+  .contact .c-line {
+    display: flex; align-items: baseline; gap: 14px; flex-wrap: nowrap; white-space: nowrap;
+  }
+  .contact .c-label {
+    font-size: 20px; font-weight: 600;
+    color: rgba(255,255,255,0.82);
+  }
+  .contact .c-number {
+    font-size: 30px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.1;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: auto;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.22);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .cta {
+    display: inline-block;
+    background: #fff;
+    color: #4338ca;
+    padding: 18px 34px 16px;
+    border-radius: 16px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.28);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .cta .action {
+    font-size: 24px; font-weight: 800; letter-spacing: -0.4px;
+  }
+  .cta .terms {
+    margin-top: 7px;
+    font-size: 14px; font-weight: 600;
+    color: #6366f1;
+    letter-spacing: 0.1px;
+  }
+  .cta .terms .amount { font-weight: 800; color: #4338ca; }
+  .footer-right { text-align: right; }
+  .footer-right .url {
+    font-size: 24px; font-weight: 700; letter-spacing: -0.2px;
+  }
+  .footer-right .url-sub {
+    margin-top: 7px; font-size: 15px; font-weight: 500;
+    color: rgba(255,255,255,0.72);
+  }
+
+  /* Screen-only helper, never part of the exported poster */
+  .toolbar {
+    position: fixed; top: 16px; right: 16px; z-index: 99;
+    display: flex; gap: 8px; align-items: center;
+    background: rgba(15,23,42,0.9); padding: 10px 14px; border-radius: 10px;
+    font-size: 13px; color: #e2e8f0; font-family: 'Inter', sans-serif;
+  }
+  .toolbar button {
+    background: #6366f1; color: #fff; border: none; cursor: pointer;
+    padding: 7px 14px; border-radius: 7px; font-size: 13px; font-weight: 600;
+    font-family: inherit;
+  }
+  .toolbar button.secondary { background: #334155; }
+  .toolbar button[disabled] { opacity: 0.6; cursor: default; }
+
+  @media print {
+    .toolbar { display: none !important; }
+    @page { size: 1080px 1080px; margin: 0; }
+    html, body { width: 1080px; height: 1080px; }
+    .poster { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>1080 &times; 1080</span>
+    <button id="btn-png" onclick="downloadPoster()">Download PNG</button>
+    <button class="secondary" onclick="window.print()">Save as PDF</button>
+  </div>
+
+  <div class="poster">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="texture"></div>
+    <div class="vignette"></div>
+
+    <div class="brand layer">
+      <img src="/app/assets/talkent.png" alt="Talkent Assist" />
+      <span class="divider"></span>
+      <span class="kicker">AI Chatbot Platform</span>
+    </div>
+
+    <h1 class="headline layer">AI Chatbot That Answers, Captures &amp; <span class="accent">Converts</span></h1>
+
+    <p class="subtitle layer">Auto-trains on your website in 60 seconds and replies like a human &mdash; in 50+ languages, around the clock. Turn passive visitors into qualified leads while you sleep.</p>
+
+    <div class="stats layer">
+      <div class="stat"><div class="num">60s</div><div class="label">Setup Time</div></div>
+      <div class="stat"><div class="num">50+</div><div class="label">Languages</div></div>
+      <div class="stat"><div class="num">24/7</div><div class="label">Availability</div></div>
+      <div class="stat"><div class="num">&#8377;0</div><div class="label">To Get Started</div></div>
+    </div>
+
+    <div class="features layer">
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="text">Auto-Train from Website</div>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
+        <div class="text">Live Agent Handoff</div>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg></div>
+        <div class="text">Multilingual (50+ Languages)</div>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <div class="text">WhatsApp Chat &amp; Campaigns</div>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div class="text">Lead Capture &amp; Email Alerts</div>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div class="text">No Coding Required</div>
+      </div>
+    </div>
+
+    <div class="contact layer">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.6.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.5-.7-2.4-1.3-3.4-3-.3-.5.3-.4.7-1.4.1-.2 0-.4 0-.5-.1-.2-.6-1.6-.9-2.1-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.7.7-1 1.6-1 2.6 0 1.6 1.1 3.1 1.3 3.3.2.2 2.3 3.5 5.6 4.8 2.7 1.1 3.3.9 3.9.8.6-.1 1.7-.7 2-1.4.2-.6.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2zm0 18.2c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+      </div>
+      <div class="c-line">
+        <div class="c-label">For more details, Call or WhatsApp</div>
+        <div class="c-number">+91 98952 43772</div>
+      </div>
+    </div>
+
+    <div class="footer layer">
+      <div class="footer-left">
+        <div class="cta">
+          <div class="action">Start Free Trial &rarr;</div>
+          <div class="terms">7-Day Free Trial &middot; <span class="amount">from &#8377;999/mo</span> &middot; Cancel Anytime</div>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div class="url">talkentassist.com</div>
+        <div class="url-sub">AI chat + WhatsApp campaigns</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const POSTER_SIZE = 1080;
+
+  function blobToDataUrl(blob) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(fr.result);
+      fr.onerror = reject;
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  async function fetchAsDataUrl(url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Failed to fetch ' + url);
+    return blobToDataUrl(await res.blob());
+  }
+
+  // An SVG rasterised to canvas cannot resolve external font files, so the
+  // webfont must be embedded or the export silently falls back to a system font.
+  async function buildEmbeddedFontCss() {
+    const links = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+      .filter(l => l.href.includes('fonts.googleapis.com'));
+    let css = '';
+    for (const link of links) {
+      const sheet = await (await fetch(link.href)).text();
+      const faces = sheet.match(/@font-face\s*\{[^}]*\}/g) || [];
+      // Only the Latin subsets are needed; embedding all unicode ranges would
+      // mean dozens of extra fetches for glyphs this poster never uses.
+      const wanted = faces.filter(f => /U\+0000-00FF/.test(f));
+      const embedded = await Promise.all(wanted.map(async face => {
+        const m = face.match(/url\((https:\/\/[^)'"]+\.woff2)\)/);
+        if (!m) return '';
+        return face.split(m[1]).join(await fetchAsDataUrl(m[1]));
+      }));
+      css += embedded.join('\n') + '\n';
+    }
+    return css;
+  }
+
+  async function renderPosterCanvas() {
+    const logoData = await fetchAsDataUrl(document.querySelector('.poster img').getAttribute('src'));
+
+    let fontCss = '';
+    try {
+      fontCss = await buildEmbeddedFontCss();
+    } catch (e) {
+      console.warn('Font embedding failed, falling back to system font:', e);
+    }
+
+    const clone = document.querySelector('.poster').cloneNode(true);
+    clone.querySelector('img').setAttribute('src', logoData);
+
+    const pageCss = Array.from(document.querySelectorAll('style')).map(s => s.textContent).join('\n');
+
+    const wrapper = document.createElement('div');
+    wrapper.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
+    wrapper.style.cssText = `width:${POSTER_SIZE}px;height:${POSTER_SIZE}px;`;
+    const styleEl = document.createElement('style');
+    styleEl.textContent = fontCss + '\n' + pageCss;
+    wrapper.appendChild(styleEl);
+    wrapper.appendChild(clone);
+
+    const xml = new XMLSerializer().serializeToString(wrapper);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${POSTER_SIZE}" height="${POSTER_SIZE}">` +
+                `<foreignObject width="100%" height="100%">${xml}</foreignObject></svg>`;
+
+    const image = new Image();
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = () => reject(new Error('Could not rasterise poster'));
+      image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    });
+
+    const canvas = document.createElement('canvas');
+    canvas.width = POSTER_SIZE;
+    canvas.height = POSTER_SIZE;
+    canvas.getContext('2d').drawImage(image, 0, 0, POSTER_SIZE, POSTER_SIZE);
+    return canvas;
+  }
+
+  async function downloadPoster() {
+    const btn = document.getElementById('btn-png');
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Preparing...';
+    try {
+      const canvas = await renderPosterCanvas();
+      const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'talkent-assist-poster-1080x1080.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    } catch (e) {
+      console.error(e);
+      alert('Could not generate the PNG: ' + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  }
+</script>
+</body>
+</html>

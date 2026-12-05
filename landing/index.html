@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talkent Assist — AI Chatbot That Answers, Captures & Converts</title>
+    <link rel="stylesheet" href="/landing/landing.css?v=23">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="container nav-container">
+        <a href="#home" class="logo">
+            <img src="/app/assets/talkent.png" alt="Talkent Assist" />
+        </a>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#integrations">Integrations</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#demo">Demo</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="/dashboard" class="btn btn-outline">Log in</a>
+            <a href="/dashboard" class="btn btn-primary">Start Free Trial</a>
+        </div>
+        <button class="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <h1>AI Chatbot That Answers, Captures & <span>Converts</span></h1>
+            <p class="hero-subtitle">Talkent Assist trains on your website automatically and delivers human-like answers in 50+ languages. Capture leads, engage visitors, and grow your business.</p>
+            
+            <div class="hero-features">
+                <div class="hero-feature">Auto-Train from Website</div>
+                <div class="hero-feature">Live Agent Handoff</div>
+                <div class="hero-feature">Multilingual (50+ Languages)</div>
+                <div class="hero-feature">WhatsApp Chat & Campaigns</div>
+                <div class="hero-feature">Lead Capture & Email Alerts</div>
+                <div class="hero-feature">No Coding Required</div>
+            </div>
+            
+            <div class="hero-actions">
+                <a href="/dashboard" class="btn btn-primary btn-lg">Start Free Trial <span class="btn-subtitle">No Credit Card Required</span></a>
+                <a href="#demo" class="btn btn-secondary btn-lg">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    View Live Demo
+                </a>
+            </div>
+            
+            <div class="hero-trust">
+                <span>7-Day Free Trial</span>
+                <span>Setup in 5 Minutes</span>
+                <span>Cancel Anytime</span>
+            </div>
+        </div>
+        
+        <div class="hero-visual">
+            <div class="hero-badge">No-Code Setup • 5 Minutes to Go Live</div>
+            <!-- Dashboard Mockup -->
+            <div class="dashboard-mockup">
+                <div class="dashboard-header">
+                    <div class="dashboard-dot red"></div>
+                    <div class="dashboard-dot yellow"></div>
+                    <div class="dashboard-dot green"></div>
+                    <span class="dashboard-title">Dashboard</span>
+                </div>
+                <div class="dashboard-content">
+                    <div class="dashboard-sidebar">
+                        <div class="sidebar-item active">
+                            <span class="icon">📊</span> Overview
+                        </div>
+                        <div class="sidebar-item">
+                            <span class="icon">💬</span> Leads
+                        </div>
+                        <div class="sidebar-item">
+                            <span class="icon">📈</span> Analytics
+                        </div>
+                        <div class="sidebar-item">
+                            <span class="icon">🤖</span> Chatbots
+                        </div>
+                        <div class="sidebar-item">
+                            <span class="icon">⚙️</span> Settings
+                        </div>
+                    </div>
+                    <div class="dashboard-main">
+                        <div class="stats-row">
+                            <div class="stat-card">
+                                <div class="stat-label">Visitors</div>
+                                <div class="stat-value">1,248</div>
+                                <div class="stat-change">+18.6%</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Conversations</div>
+                                <div class="stat-value">842</div>
+                                <div class="stat-change">+23.5%</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Leads</div>
+                                <div class="stat-value">235</div>
+                                <div class="stat-change">+36.4%</div>
+                            </div>
+                        </div>
+                        <!-- Mini Chart -->
+                        <div class="mini-chart">
+                            <div class="mini-chart-header">Conversations (Last 7 Days)</div>
+                            <div class="mini-chart-bars">
+                                <div class="mini-bar-wrapper">
+                                    <div class="mini-bar" style="height: 45%"><span class="mini-bar-value">28</span></div>
+                                    <span class="mini-bar-label">Mon</span>
+                                </div>
+                                <div class="mini-bar-wrapper">
+                                    <div class="mini-bar" style="height: 65%"><span class="mini-bar-value">41</span></div>
+                                    <span class="mini-bar-label">Tue</span>
+                                </div>
+                                <div class="mini-bar-wrapper">
+                                    <div class="mini-bar" style="height: 55%"><span class="mini-bar-value">35</span></div>
+                                    <span class="mini-bar-label">Wed</span>
+                                </div>
+                                <div class="mini-bar-wrapper">
+                                    <div class="mini-bar" style="height: 80%"><span class="mini-bar-value">52</span></div>
+                                    <span class="mini-bar-label">Thu</span>
+                                </div>
+                                <div class="mini-bar-wrapper">
+                                    <div class="mini-bar" style="height: 70%"><span class="mini-bar-value">46</span></div>
+                                    <span class="mini-bar-label">Fri</span>
+                                </div>
+                                <div class="mini-bar-wrapper">
+                                    <div class="mini-bar" style="height: 50%"><span class="mini-bar-value">32</span></div>
+                                    <span class="mini-bar-label">Sat</span>
+                                </div>
+                                <div class="mini-bar-wrapper">
+                                    <div class="mini-bar active" style="height: 90%"><span class="mini-bar-value">58</span></div>
+                                    <span class="mini-bar-label">Sun</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chat Widget Preview -->
+            <div class="chat-widget-preview">
+                <div class="chat-widget-header">
+                    <div class="chat-avatar">🤖</div>
+                    <div>
+                        <strong>Talkent Assist</strong>
+                        <small>Online</small>
+                    </div>
+                    <button class="chat-close">×</button>
+                </div>
+                <div class="chat-widget-body">
+                    <div class="chat-msg bot">Hi! 👋 How can I help you today?</div>
+                    <div class="chat-msg user">Tell me about your services</div>
+                    <div class="chat-msg bot">We offer AI chatbot solutions that help businesses automate customer support, capture leads, and increase sales. Would you like to know more?</div>
+                    <div class="chat-suggestions">
+                        <button class="chat-suggestion">Tell me more</button>
+                        <button class="chat-suggestion">Book a demo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Join Section -->
+<section class="trusted-section">
+    <div class="container">
+        <p class="trusted-label reveal">Join businesses getting started with AI chatbots</p>
+        <div class="trusted-features reveal">
+            <span>✓ No credit card required</span>
+            <span>✓ Setup in 5 minutes</span>
+            <span>✓ Cancel anytime</span>
+            <span>✓ Free plan available</span>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section" id="features">
+    <div class="container">
+        <div class="section-header">
+            <h2>Powerful Features to Grow Your Business</h2>
+            <p>Everything you need to automate customer support, capture leads, and boost conversions.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3>Auto-Train from Website</h3>
+                <p>Crawls your website and trains the AI automatically in minutes. No manual setup required.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Multilingual AI Chatbot</h3>
+                <p>Detects user language and responds in 50+ languages instantly. Serve global customers.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>Smart Lead Capture</h3>
+                <p>Capture visitor details, get email alerts and export leads anytime. Never miss a prospect.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎧</div>
+                <h3>Live Agent Handoff</h3>
+                <p>Seamless transition to human agents via live chat. Full context preserved.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>WhatsApp Integration</h3>
+                <p>Engage customers on WhatsApp and never miss a conversation. One bot, every channel.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📣</div>
+                <h3>WhatsApp Campaigns</h3>
+                <p>Send personalized, approved WhatsApp templates to opted-in contacts individually. Replies flow straight back to your chatbot, with STOP opt-outs automatically suppressed.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-content reveal-left">
+            <h2>Why Businesses Love Talkent Assist</h2>
+            <p>Reduce support workload, capture more leads, and provide 24/7 assistance with AI.</p>
+            <ul class="stats-list">
+                <li>Reduce support tickets by up to 70%</li>
+                <li>Improve customer satisfaction scores</li>
+                <li>Available 24/7, never misses a lead</li>
+                <li>Works on website, WhatsApp & more</li>
+            </ul>
+        </div>
+        <div class="stats-grid reveal-right">
+            <div class="stat-box">
+                <div class="number">70%</div>
+                <div class="label">Reduction in Support Tickets</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">2.5x</div>
+                <div class="label">Increase in Lead Conversion</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">24/7</div>
+                <div class="label">Always On for Your Customers</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">50+</div>
+                <div class="label">Languages Supported</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Integrations Section -->
+<section class="integrations-section" id="integrations">
+    <div class="container">
+        <h3>Seamless Integrations</h3>
+        <div class="integrations-logos reveal">
+            <div class="integration-logo"><span class="icon">📝</span> WordPress</div>
+            <div class="integration-logo"><span class="icon">💬</span> WhatsApp</div>
+            <div class="integration-logo"><span class="icon">🔗</span> Webhooks</div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="pricing-section" id="pricing">
+    <div class="container">
+        <div class="section-header">
+            <h2>Simple, Transparent Pricing</h2>
+            <p>Choose the perfect plan for your business</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Free</h3>
+                <p class="desc">Perfect for getting started</p>
+                <div class="pricing-price">
+                    <span class="amount">₹0</span>
+                    <span class="period">/month</span>
+                </div>
+                <ul>
+                    <li>1 Chatbot</li>
+                    <li>500 Messages / month</li>
+                    <li>100 KB chunks</li>
+                    <li>Web Widget</li>
+                    <li>Basic Analytics</li>
+                </ul>
+                <a href="/dashboard" class="btn btn-secondary">Start Free</a>
+            </div>
+            <div class="pricing-card popular">
+                <div class="popular-badge">Most Popular</div>
+                <h3>Starter</h3>
+                <p class="desc">For small businesses</p>
+                <div class="pricing-price">
+                    <span class="amount">₹999</span>
+                    <span class="period">/month</span>
+                </div>
+                <ul>
+                    <li>2 Chatbots</li>
+                    <li>5,000 Messages / month</li>
+                    <li>500 KB chunks</li>
+                    <li>WhatsApp Integration</li>
+                    <li>250 WhatsApp campaign messages / month</li>
+                    <li>Conversation History</li>
+                    <li>Email Support</li>
+                </ul>
+                <a href="/dashboard" class="btn btn-primary">Get Started</a>
+            </div>
+            <div class="pricing-card">
+                <h3>Pro</h3>
+                <p class="desc">For growing businesses</p>
+                <div class="pricing-price">
+                    <span class="amount">₹2,999</span>
+                    <span class="period">/month</span>
+                </div>
+                <ul>
+                    <li>5 Chatbots</li>
+                    <li>15,000 Messages / month</li>
+                    <li>2,000 KB chunks</li>
+                    <li>All Channels</li>
+                    <li>2,000 WhatsApp campaign messages / month</li>
+                    <li>Custom Branding</li>
+                    <li>Priority Support</li>
+                    <li>Advanced Analytics</li>
+                </ul>
+                <a href="/dashboard" class="btn btn-secondary">Get Started</a>
+            </div>
+            <div class="pricing-card">
+                <h3>Business</h3>
+                <p class="desc">For larger teams</p>
+                <div class="pricing-price">
+                    <span class="amount">₹7,999</span>
+                    <span class="period">/month</span>
+                </div>
+                <ul>
+                    <li>15 Chatbots</li>
+                    <li>50,000 Messages / month</li>
+                    <li>10,000 KB chunks</li>
+                    <li>All Channels</li>
+                    <li>10,000 WhatsApp campaign messages / month</li>
+                    <li>Custom Branding</li>
+                    <li>API Access</li>
+                    <li>Priority Support</li>
+                </ul>
+                <a href="/dashboard" class="btn btn-secondary">Get Started</a>
+            </div>
+            <div class="pricing-card">
+                <h3>Enterprise</h3>
+                <p class="desc">For large organizations</p>
+                <div class="pricing-price">
+                    <span class="amount">₹14,999</span>
+                    <span class="period">/month</span>
+                </div>
+                <ul>
+                    <li>50 Chatbots</li>
+                    <li>100,000 Messages / month</li>
+                    <li>100,000 KB chunks</li>
+                    <li>All Channels</li>
+                    <li>50,000 WhatsApp campaign messages / month</li>
+                    <li>API Access</li>
+                    <li>Webhook Integrations</li>
+                    <li>Priority Email Support</li>
+                </ul>
+                <a href="/dashboard" class="btn btn-secondary">Get Started</a>
+            </div>
+        </div>
+        <p class="pricing-note">WhatsApp campaigns require a connected WhatsApp Business account and Meta-approved templates. Only message contacts who have opted in. Meta may charge WhatsApp messaging fees separately.</p>
+    </div>
+</section>
+
+<!-- Demo Section -->
+<section class="demo-section" id="demo">
+    <div class="container">
+        <div class="demo-container">
+            <div class="demo-content reveal-left">
+                <h2>Try It Yourself</h2>
+                <p>Chat with our AI assistant right now. Ask anything about Talkent Assist — pricing, features, integrations, or how to get started!</p>
+                <div class="hero-features" style="margin-top: 24px;">
+                    <div class="hero-feature">Instant AI responses</div>
+                    <div class="hero-feature">50+ language support</div>
+                    <div class="hero-feature">Smart context understanding</div>
+                    <div class="hero-feature">Lead capture built-in</div>
+                </div>
+            </div>
+            <div class="demo-chat reveal-right" id="demo-chat">
+                <div class="demo-chat-header">
+                    <img src="/app/assets/talkent.png" alt="Talkent Assist" />
+                    <div>
+                        <strong>Talkent Assist</strong>
+                        <small>Online • Typically replies instantly</small>
+                    </div>
+                </div>
+                <div class="demo-chat-messages" id="demo-messages">
+                    <div class="demo-msg bot">Hi! I'm the Talkent Assist assistant. Ask me anything about our platform — pricing, features, integrations, or how to get started!</div>
+                </div>
+                <div class="demo-suggestions">
+                    <button onclick="askDemo('What features do you offer?')">What features do you offer?</button>
+                    <button onclick="askDemo('How much does it cost?')">How much does it cost?</button>
+                    <button onclick="askDemo('How do I add it to my site?')">How do I add it to my site?</button>
+                </div>
+                <div class="demo-chat-input">
+                    <input type="text" id="demo-input" placeholder="Type your message..." onkeypress="if(event.key==='Enter')sendDemoMessage()" />
+                    <button onclick="sendDemoMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container reveal-scale">
+        <h2>Ready to Transform Your Customer Support?</h2>
+        <p>Join thousands of businesses using Talkent Assist to grow faster.</p>
+        <div class="cta-actions">
+            <a href="/dashboard" class="btn btn-white btn-lg">Start Free Trial <span class="btn-subtitle">No Credit Card Required</span></a>
+            <a href="#demo" class="btn btn-ghost-white btn-lg">Schedule a Demo</a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+    <div class="container">
+        <div class="section-header">
+            <h2>Get in Touch</h2>
+            <p>Have questions? We'd love to hear from you.</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info reveal-left">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>hello@talkentassist.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">💬</div>
+                    <div>
+                        <h4>Live Chat</h4>
+                        <p>Available 24/7 via our AI assistant</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🕐</div>
+                    <div>
+                        <h4>Support</h4>
+                        <p>AI: 24/7 • Email: Within 24 hours</p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form reveal-right" onsubmit="handleContact(event)">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="contact-name" placeholder="Your name" required />
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="contact-email" placeholder="you@example.com" required />
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <select id="contact-subject">
+                        <option>General Inquiry</option>
+                        <option>Sales Question</option>
+                        <option>Technical Support</option>
+                        <option>Partnership</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="contact-message" rows="4" placeholder="How can we help you?" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                <div id="contact-success" class="success-msg" style="display:none">
+                    ✅ Message sent! We'll get back to you within 24 hours.
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <img src="/app/assets/talkent.png" alt="Talkent Assist" style="height: 72px;" />
+                </a>
+                <p>AI-powered chatbot that helps businesses automate support, capture leads and grow faster.</p>
+                <div class="footer-social">
+                    <a href="#">𝕏</a>
+                    <a href="#">in</a>
+                    <a href="#">f</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Product</h4>
+                <a href="#features">Features</a>
+                <a href="#integrations">Integrations</a>
+                <a href="#pricing">Pricing</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#contact">Contact Us</a>
+                <a href="/landing/privacy.html">Privacy Policy</a>
+                <a href="/landing/terms.html">Terms of Service</a>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Newsletter</h4>
+                <p>Stay updated with the latest news and updates.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); showNewsletterPopup();">
+                    <input type="email" id="newsletter-email" placeholder="Enter your email" required />
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Talkent Assist. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+// Toggle mobile menu
+function toggleMenu() {
+    document.querySelector('.nav-links').classList.toggle('open');
+    document.querySelector('.nav-actions').classList.toggle('open');
+}
+
+// Navbar scroll effect & scroll-to-top button
+window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    const scrollTopBtn = document.getElementById('scroll-top-btn');
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+    scrollTopBtn.classList.toggle('show', window.scrollY > 400);
+});
+
+// Scroll to top function
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Smooth scroll
+function smoothScrollTo(target, duration = 800) {
+    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - 80;
+    const startPosition = window.pageYOffset;
+    const distance = targetPosition - startPosition;
+    let startTime = null;
+
+    function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function animation(currentTime) {
+        if (startTime === null) startTime = currentTime;
+        const timeElapsed = currentTime - startTime;
+        const progress = Math.min(timeElapsed / duration, 1);
+        const ease = easeInOutCubic(progress);
+        window.scrollTo(0, startPosition + distance * ease);
+        if (timeElapsed < duration) requestAnimationFrame(animation);
+    }
+
+    requestAnimationFrame(animation);
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+            smoothScrollTo(target, 800);
+        }
+    });
+});
+
+// Contact form
+async function handleContact(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    const originalText = btn.textContent;
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    const data = {
+        name: document.getElementById('contact-name').value,
+        email: document.getElementById('contact-email').value,
+        subject: document.getElementById('contact-subject').value,
+        message: document.getElementById('contact-message').value,
+    };
+
+    try {
+        const response = await fetch('/api/auth/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        
+        if (response.ok) {
+            document.getElementById('contact-success').style.display = 'block';
+            e.target.reset();
+            setTimeout(() => {
+                document.getElementById('contact-success').style.display = 'none';
+            }, 5000);
+        } else {
+            const err = await response.json();
+            alert(err.detail || 'Failed to send message. Please try again.');
+        }
+    } catch (error) {
+        alert('Failed to send message. Please try again.');
+    } finally {
+        btn.textContent = originalText;
+        btn.disabled = false;
+    }
+}
+
+// Demo chat
+async function sendDemoMessage() {
+    const input = document.getElementById('demo-input');
+    const message = input.value.trim();
+    if (!message) return;
+
+    const messagesContainer = document.getElementById('demo-messages');
+
+    messagesContainer.innerHTML += `<div class="demo-msg user">${escapeHtml(message)}</div>`;
+    input.value = '';
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+    messagesContainer.innerHTML += `<div class="demo-msg bot" id="typing-indicator" style="opacity: 0.6;">Typing...</div>`;
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+    try {
+        const response = await fetch('/api/chat/demo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message })
+        });
+        const data = await response.json();
+
+        document.getElementById('typing-indicator')?.remove();
+        messagesContainer.innerHTML += `<div class="demo-msg bot">${escapeHtml(data.response || data.detail || 'Sorry, I could not process that request.')}</div>`;
+    } catch (e) {
+        document.getElementById('typing-indicator')?.remove();
+        messagesContainer.innerHTML += `<div class="demo-msg bot">Sorry, something went wrong. Please try again!</div>`;
+    }
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+function askDemo(question) {
+    document.getElementById('demo-input').value = question;
+    sendDemoMessage();
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+// Referral code
+const ref = new URLSearchParams(window.location.search).get('ref');
+if (ref) {
+    document.querySelectorAll('a[href="/dashboard"]').forEach(a => {
+        a.href = `/dashboard?ref=${encodeURIComponent(ref)}`;
+    });
+}
+
+// Scroll Reveal - Liquid smooth animations
+const observerOptions = {
+    root: null,
+    rootMargin: '0px 0px -80px 0px',
+    threshold: 0.1
+};
+
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, observerOptions);
+
+// Observe all reveal elements
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+    revealObserver.observe(el);
+});
+
+// Auto-add reveal classes to key sections
+document.querySelectorAll('.section-header').forEach(el => {
+    el.classList.add('reveal');
+    revealObserver.observe(el);
+});
+
+document.querySelectorAll('.feature-card').forEach((el, i) => {
+    el.classList.add('reveal', `stagger-${(i % 6) + 1}`);
+    revealObserver.observe(el);
+});
+
+document.querySelectorAll('.stat-box').forEach((el, i) => {
+    el.classList.add('reveal-scale', `stagger-${(i % 4) + 1}`);
+    revealObserver.observe(el);
+});
+
+document.querySelectorAll('.pricing-card').forEach((el, i) => {
+    el.classList.add('reveal', `stagger-${(i % 5) + 1}`);
+    revealObserver.observe(el);
+});
+
+// Parallax-like effect on hero
+let ticking = false;
+window.addEventListener('scroll', () => {
+    if (!ticking) {
+        requestAnimationFrame(() => {
+            const scrollY = window.scrollY;
+            const heroVisual = document.querySelector('.hero-visual');
+            const chatWidget = document.querySelector('.chat-widget-preview');
+            if (heroVisual && scrollY < 800) {
+                heroVisual.style.transform = `translateY(${scrollY * 0.1}px)`;
+            }
+            if (chatWidget && scrollY < 800) {
+                chatWidget.style.transform = `translateY(${-scrollY * 0.05}px)`;
+            }
+            ticking = false;
+        });
+        ticking = true;
+    }
+});
+
+// Newsletter popup
+function showNewsletterPopup() {
+    const email = document.getElementById('newsletter-email').value;
+    document.getElementById('popup-email').textContent = email;
+    document.getElementById('newsletter-popup').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('newsletter-email').value = '';
+}
+
+function closeNewsletterPopup() {
+    document.getElementById('newsletter-popup').classList.remove('show');
+    document.body.style.overflow = '';
+}
+
+// Close popup on escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeNewsletterPopup();
+});
+</script>
+
+<!-- Newsletter Success Popup -->
+<div id="newsletter-popup" class="popup-overlay" onclick="if(event.target === this) closeNewsletterPopup()">
+    <div class="popup-content">
+        <button class="popup-close" onclick="closeNewsletterPopup()">&times;</button>
+        <div class="popup-icon">✉️</div>
+        <h3>Thanks for Subscribing!</h3>
+        <p>We've added <strong id="popup-email"></strong> to our newsletter list.</p>
+        <p class="popup-subtext">You'll receive the latest updates, tips, and exclusive offers directly in your inbox.</p>
+        <button class="btn btn-primary" onclick="closeNewsletterPopup()">Got it!</button>
+    </div>
+</div>
+
+<!-- Scroll to Top Button -->
+<button id="scroll-top-btn" class="scroll-top-btn" onclick="scrollToTop()" aria-label="Scroll to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 15l-6-6-6 6"/>
+    </svg>
+</button>
+
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talkent Assist — Investor Deck</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', -apple-system, sans-serif; color: #1a1a2e; line-height: 1.6; }
+        @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .no-print { display: none; } .page { page-break-after: always; } .page:last-child { page-break-after: auto; } }
+        .page { max-width: 800px; margin: 0 auto; padding: 48px 40px; min-height: 100vh; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 3px solid #667eea; }
+        .header h1 { font-size: 22px; color: #667eea; }
+        .header .meta { font-size: 11px; color: #94a3b8; text-align: right; }
+        h2 { font-size: 18px; color: #1a1a2e; margin: 24px 0 12px; }
+        h3 { font-size: 14px; color: #334155; margin: 14px 0 6px; }
+        p, li { font-size: 13px; color: #475569; }
+        ul { padding-left: 18px; margin: 6px 0 12px; }
+        li { margin-bottom: 4px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; }
+        th { background: #f1f5f9; padding: 8px 10px; text-align: left; font-weight: 600; border-bottom: 2px solid #e2e8f0; }
+        td { padding: 7px 10px; border-bottom: 1px solid #e2e8f0; }
+        .highlight { background: #f0f4ff; border-left: 4px solid #667eea; padding: 14px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+        .highlight p { color: #334155; margin: 0; }
+        .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+        .stat-box { text-align: center; padding: 16px 8px; background: #f8f9fa; border-radius: 10px; border: 1px solid #e2e8f0; }
+        .stat-box .num { font-size: 24px; font-weight: 800; color: #667eea; }
+        .stat-box .lbl { font-size: 10px; color: #64748b; margin-top: 2px; }
+        .hero-banner { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; border-radius: 16px; padding: 32px; text-align: center; margin-bottom: 24px; }
+        .hero-banner h2 { color: #fff; font-size: 22px; margin: 0 0 8px; }
+        .hero-banner p { color: rgba(255,255,255,0.9); font-size: 14px; margin: 0; }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .card { padding: 16px; background: #f8f9fa; border-radius: 10px; border: 1px solid #e2e8f0; }
+        .card h4 { font-size: 13px; margin-bottom: 6px; color: #1a1a2e; }
+        .card p { font-size: 11px; }
+        .revenue-table td:last-child, .revenue-table th:last-child { text-align: right; }
+        .green { color: #16a34a; font-weight: 700; }
+        .tag { display: inline-block; padding: 2px 8px; background: #667eea; color: #fff; border-radius: 4px; font-size: 10px; font-weight: 600; margin-right: 4px; }
+        .print-btn { position: fixed; top: 20px; right: 20px; padding: 10px 20px; background: #667eea; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; z-index: 100; }
+        .footer { text-align: center; margin-top: 32px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #94a3b8; }
+    </style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()">📄 Download PDF</button>
+
+<!-- PAGE 1: Cover + Problem + Solution -->
+<div class="page">
+    <div class="header">
+        <h1>🤖 Talkent Assist</h1>
+        <div class="meta">Investor Brief<br>June 2026 | Confidential</div>
+    </div>
+
+    <div class="hero-banner">
+        <h2>AI Chatbot SaaS for Indian Businesses</h2>
+        <p>Turn every website into a 24/7 sales machine — starting at ₹0/month</p>
+    </div>
+
+    <h2>The Problem</h2>
+    <div class="two-col">
+        <div class="card">
+            <h4>💸 Businesses Lose Customers Daily</h4>
+            <p>70% of website visitors leave without buying because no one is available to answer questions in real-time. Most Indian SMBs can't afford 24/7 support staff.</p>
+        </div>
+        <div class="card">
+            <h4>🌍 Language Barrier</h4>
+            <p>India has 22 official languages. Most chatbot solutions work only in English. Businesses lose customers who prefer Hindi, Tamil, Telugu, or regional languages.</p>
+        </div>
+        <div class="card">
+            <h4>⚙️ Complex Setup</h4>
+            <p>Existing solutions require technical setup, developer time, and cost $40-200+/month — out of reach for 90% of Indian SMBs.</p>
+        </div>
+        <div class="card">
+            <h4>📱 WhatsApp Gap</h4>
+            <p>500M+ Indians use WhatsApp daily. Most businesses still reply manually. No affordable AI solution connects website chat + WhatsApp in one platform.</p>
+        </div>
+    </div>
+
+    <h2>Our Solution</h2>
+    <div class="highlight">
+        <p><strong>Talkent Assist</strong> is an AI chatbot platform that lets any business owner paste their website URL and get a fully trained, multilingual chatbot live in 60 seconds — on their website and WhatsApp. No coding. No developers. Starting at ₹0.</p>
+    </div>
+
+    <h3>Key Differentiators</h3>
+    <table>
+        <tr><td><strong>60-Second Onboarding</strong></td><td>Paste URL → Bot trained on your business automatically (unique in market)</td></tr>
+        <tr><td><strong>50+ Languages</strong></td><td>Auto-detects visitor language — Hindi, Tamil, Telugu, English, Arabic, etc.</td></tr>
+        <tr><td><strong>₹999/month</strong></td><td>Enterprise features at startup-friendly pricing — 90%+ gross margins</td></tr>
+        <tr><td><strong>WhatsApp + Web</strong></td><td>One bot, all channels — website widget, WhatsApp, WordPress, Shopify</td></tr>
+        <tr><td><strong>Built-in viral growth</strong></td><td>Referral program rewards users with bonus messages for sharing</td></tr>
+    </table>
+
+    <div class="footer">Talkent Assist — Confidential Investor Brief — Page 1</div>
+</div>
+
+<!-- PAGE 2: Product + Market -->
+<div class="page">
+    <div class="header">
+        <h1>🤖 Talkent Assist</h1>
+        <div class="meta">Product & Market</div>
+    </div>
+
+    <h2>Product — What's Built & Live</h2>
+    <div class="stat-grid">
+        <div class="stat-box"><div class="num">15+</div><div class="lbl">Core Features</div></div>
+        <div class="stat-box"><div class="num">50+</div><div class="lbl">Languages</div></div>
+        <div class="stat-box"><div class="num">4</div><div class="lbl">Pricing Tiers</div></div>
+        <div class="stat-box"><div class="num">100%</div><div class="lbl">Self-Serve</div></div>
+    </div>
+
+    <table>
+        <thead><tr><th>Feature</th><th>Status</th><th>Competitive Edge</th></tr></thead>
+        <tbody>
+            <tr><td>AI Chatbot (GPT-4o-mini)</td><td><span class="tag">LIVE</span></td><td>Accurate, fast, low cost per message</td></tr>
+            <tr><td>Website URL Auto-Training</td><td><span class="tag">LIVE</span></td><td>No competitor offers this free</td></tr>
+            <tr><td>Multilingual (50+ languages)</td><td><span class="tag">LIVE</span></td><td>Auto-detect, no config needed</td></tr>
+            <tr><td>Lead Capture + Email Alerts</td><td><span class="tag">LIVE</span></td><td>Instant notifications to owner</td></tr>
+            <tr><td>Live Agent Handoff</td><td><span class="tag">LIVE</span></td><td>WebSocket real-time chat</td></tr>
+            <tr><td>WhatsApp Integration</td><td><span class="tag">LIVE</span></td><td>Same AI on messaging + web</td></tr>
+            <tr><td>RAG Knowledge Base (PDF)</td><td><span class="tag">LIVE</span></td><td>Business-specific answers, not generic</td></tr>
+            <tr><td>WordPress Plugin Generator</td><td><span class="tag">LIVE</span></td><td>One-click install for 40% of web</td></tr>
+            <tr><td>Shopify Install</td><td><span class="tag">LIVE</span></td><td>Copy-paste snippet</td></tr>
+            <tr><td>Razorpay Payments (INR)</td><td><span class="tag">LIVE</span></td><td>Native Indian payment, no FX fees</td></tr>
+            <tr><td>Referral Program</td><td><span class="tag">LIVE</span></td><td>Built-in viral loop</td></tr>
+            <tr><td>Analytics Dashboard</td><td><span class="tag">LIVE</span></td><td>Real-time metrics</td></tr>
+            <tr><td>Email Notifications (Gmail)</td><td><span class="tag">LIVE</span></td><td>Lead + handoff + payment alerts</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Market Opportunity</h2>
+    <div class="two-col">
+        <div class="card">
+            <h4>TAM — Total Addressable Market</h4>
+            <p><strong>$4.5B globally</strong> (Chatbot market by 2027, Grand View Research). India's share growing at 30%+ CAGR.</p>
+        </div>
+        <div class="card">
+            <h4>SAM — Serviceable Market</h4>
+            <p><strong>63M+ Indian SMBs</strong> with websites or digital presence. Even 0.01% penetration = 6,300 customers.</p>
+        </div>
+        <div class="card">
+            <h4>SOM — Initial Target</h4>
+            <p><strong>E-commerce + Real Estate + SaaS</strong> in India. ~5M businesses actively spending on digital tools.</p>
+        </div>
+        <div class="card">
+            <h4>Why Now?</h4>
+            <p>GPT costs dropped 95% in 2 years. WhatsApp Business API now accessible. Digital India push creating new SMB digital adopters daily.</p>
+        </div>
+    </div>
+
+    <div class="footer">Talkent Assist — Confidential Investor Brief — Page 2</div>
+</div>
+
+<!-- PAGE 3: Business Model + Revenue -->
+<div class="page">
+    <div class="header">
+        <h1>🤖 Talkent Assist</h1>
+        <div class="meta">Business Model & Financials</div>
+    </div>
+
+    <h2>Business Model</h2>
+    <div class="highlight">
+        <p><strong>SaaS Subscription</strong> — Monthly recurring revenue with 90-96% gross margins. Self-serve platform with zero marginal cost per customer (AI cost is &lt;7% of revenue).</p>
+    </div>
+
+    <h3>Revenue Streams</h3>
+    <table>
+        <thead><tr><th>Stream</th><th>Price</th><th>Margin</th></tr></thead>
+        <tbody>
+            <tr><td>Starter Plan (SMBs)</td><td>₹999/month</td><td class="green">96%</td></tr>
+            <tr><td>Pro Plan (Growing businesses)</td><td>₹2,999/month</td><td class="green">93%</td></tr>
+            <tr><td>Enterprise (High-volume)</td><td>₹14,999/month</td><td class="green">86%</td></tr>
+            <tr><td>Future: API usage overage</td><td>₹0.50/extra message</td><td class="green">80%</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Unit Economics</h3>
+    <table>
+        <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+        <tbody>
+            <tr><td>Average Revenue Per User (ARPU)</td><td>₹1,500/month (blended)</td></tr>
+            <tr><td>Cost to serve (OpenAI API per user)</td><td>₹42-210/month (2-7%)</td></tr>
+            <tr><td>Gross Margin</td><td><strong class="green">90-96%</strong></td></tr>
+            <tr><td>Customer Acquisition Cost (CAC)</td><td>₹0 (organic, product-led growth)</td></tr>
+            <tr><td>Lifetime Value (LTV) — 12 mo avg</td><td>₹18,000</td></tr>
+            <tr><td>LTV:CAC Ratio</td><td><strong class="green">&gt;100:1</strong> (product-led)</td></tr>
+            <tr><td>Payback Period</td><td>Instant (no upfront cost)</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Revenue Projections</h2>
+    <table class="revenue-table">
+        <thead><tr><th>Timeline</th><th>Customers (Paid)</th><th>MRR</th><th>ARR</th></tr></thead>
+        <tbody>
+            <tr><td>Month 3</td><td>30</td><td>₹45,000</td><td>₹5.4L</td></tr>
+            <tr><td>Month 6</td><td>100</td><td>₹1,50,000</td><td>₹18L</td></tr>
+            <tr><td>Month 12</td><td>350</td><td>₹5,25,000</td><td>₹63L</td></tr>
+            <tr><td>Month 18</td><td>700</td><td>₹10,50,000</td><td><strong class="green">₹1.26 Cr</strong></td></tr>
+            <tr><td>Month 24</td><td>1,500</td><td>₹22,50,000</td><td><strong class="green">₹2.7 Cr</strong></td></tr>
+        </tbody>
+    </table>
+    <p style="font-size:11px;color:#94a3b8;margin-top:4px">*Assuming blended ARPU of ₹1,500/mo, 5% monthly churn, 15% monthly growth rate</p>
+
+    <h2>Go-To-Market Strategy</h2>
+    <table>
+        <thead><tr><th>Channel</th><th>Strategy</th><th>Cost</th></tr></thead>
+        <tbody>
+            <tr><td>Product-Led Growth</td><td>Free plan → upgrade nudge at 80% usage</td><td>₹0</td></tr>
+            <tr><td>WordPress Plugin Directory</td><td>List plugin for organic installs (40% of websites)</td><td>₹0</td></tr>
+            <tr><td>Product Hunt Launch</td><td>One-day traffic burst → first 200 signups</td><td>₹0</td></tr>
+            <tr><td>AppSumo Marketplace</td><td>Lifetime deals for first 500 users + reviews</td><td>Revenue share</td></tr>
+            <tr><td>YouTube Content</td><td>"AI chatbot in 60 seconds" demo videos</td><td>₹0</td></tr>
+            <tr><td>Referral Program</td><td>Users invite friends → viral coefficient &gt;1</td><td>Built-in</td></tr>
+            <tr><td>Cold Outreach</td><td>LinkedIn/email to e-commerce store owners</td><td>₹0</td></tr>
+        </tbody>
+    </table>
+
+    <div class="footer">Talkent Assist — Confidential Investor Brief — Page 3</div>
+</div>
+
+<!-- PAGE 4: Competition -->
+<div class="page">
+    <div class="header">
+        <h1>🤖 Talkent Assist</h1>
+        <div class="meta">Competitive Analysis</div>
+    </div>
+
+    <h2>Market Positioning</h2>
+    <table>
+        <thead><tr><th>Segment</th><th>Their Approach</th><th>Our Approach</th></tr></thead>
+        <tbody>
+            <tr><td>Enterprise Platforms</td><td>$1000+/mo, sales-led, 6-month onboarding</td><td>Self-serve, 60-second setup, free tier</td></tr>
+            <tr><td>Global SMB Tools</td><td>USD billing, limited languages</td><td>INR billing, 50+ languages, India-first</td></tr>
+            <tr><td>Basic Chatbots</td><td>Rule-based, no AI training</td><td>GPT-4 powered, auto-learns from URL</td></tr>
+            <tr><td>WhatsApp Solutions</td><td>Separate setup, extra fees</td><td>Unified platform, one bot everywhere</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Competitive Moat</h2>
+    <ul>
+        <li><strong>Data lock-in:</strong> Once trained on business data, switching cost is high (re-training)</li>
+        <li><strong>Network effects:</strong> Referral program creates viral growth loop</li>
+        <li><strong>Price leadership:</strong> 90%+ margins allow aggressive pricing competitors can't match</li>
+        <li><strong>Speed-to-value:</strong> 60-second setup — no competitor does this</li>
+        <li><strong>India-first:</strong> INR pricing, Razorpay, regional languages, WhatsApp-native</li>
+    </ul>
+
+    <h2>Roadmap — Next 12 Months</h2>
+    <table>
+        <thead><tr><th>Quarter</th><th>Features</th><th>Growth Goal</th></tr></thead>
+        <tbody>
+            <tr><td>Q3 2026</td><td>Instagram DM, Facebook Messenger, Appointment Booking</td><td>100 paid users</td></tr>
+            <tr><td>Q4 2026</td><td>Zapier native integration, AI voice calling, Mobile app</td><td>350 paid users</td></tr>
+            <tr><td>Q1 2027</td><td>Agency dashboard (multi-client), Shopify app store listing</td><td>700 paid users</td></tr>
+            <tr><td>Q2 2027</td><td>AI actions (book appointments, check orders), CSAT surveys</td><td>1,500 paid users</td></tr>
+        </tbody>
+    </table>
+
+    <div style="text-align:center;margin-top:32px;padding:20px;background:#f8f9fa;border-radius:12px">
+        <p style="font-size:15px;font-weight:700;color:#1a1a2e;margin-bottom:4px">Contact</p>
+        <p style="font-size:13px;color:#64748b">care@talkentassist.com</p>
+    </div>
+
+    <div class="footer">Talkent Assist — Confidential — Page 4</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talkent Assist — Sales Brochure</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', -apple-system, sans-serif; color: #1a1a2e; line-height: 1.6; }
+        @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .no-print { display: none; } }
+        .page { max-width: 800px; margin: 0 auto; padding: 48px 40px; page-break-after: always; }
+        .page:last-child { page-break-after: auto; }
+
+        /* Header */
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 3px solid #667eea; }
+        .header h1 { font-size: 28px; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .header .tagline { font-size: 13px; color: #64748b; }
+
+        /* Hero */
+        .hero-box { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; border-radius: 16px; padding: 36px; margin-bottom: 32px; text-align: center; }
+        .hero-box h2 { font-size: 26px; margin-bottom: 12px; }
+        .hero-box p { font-size: 15px; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+
+        /* Stats */
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+        .stat-card { text-align: center; padding: 20px 12px; background: #f8f9fa; border-radius: 12px; border: 1px solid #e2e8f0; }
+        .stat-card .number { font-size: 28px; font-weight: 800; color: #667eea; }
+        .stat-card .label { font-size: 11px; color: #64748b; margin-top: 4px; }
+
+        /* Sections */
+        h2 { font-size: 20px; color: #1a1a2e; margin: 28px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #f0f0f0; }
+        h3 { font-size: 16px; color: #334155; margin: 16px 0 8px; }
+
+        /* Features grid */
+        .features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+        .feature { padding: 16px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #667eea; }
+        .feature .icon { font-size: 20px; margin-bottom: 4px; }
+        .feature h4 { font-size: 14px; margin-bottom: 4px; color: #1a1a2e; }
+        .feature p { font-size: 12px; color: #64748b; }
+
+        /* Pricing table */
+        .pricing-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+        .pricing-table th { background: #667eea; color: #fff; padding: 10px 12px; text-align: left; }
+        .pricing-table td { padding: 8px 12px; border-bottom: 1px solid #e2e8f0; }
+        .pricing-table tr:nth-child(even) { background: #f8f9fa; }
+        .pricing-table .highlight { font-weight: 700; color: #667eea; }
+
+        /* Use cases */
+        .use-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+        .use-case { padding: 14px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; }
+        .use-case h4 { font-size: 13px; margin-bottom: 4px; }
+        .use-case p { font-size: 11px; color: #64748b; }
+
+        /* ROI */
+        .roi-box { background: #f0fff4; border: 2px solid #48bb78; border-radius: 12px; padding: 24px; margin: 20px 0; }
+        .roi-box h3 { color: #22543d; font-size: 16px; margin-bottom: 12px; }
+        .roi-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; border-bottom: 1px solid #c6f6d5; }
+        .roi-row:last-child { border: none; font-weight: 700; font-size: 15px; color: #22543d; }
+
+        /* CTA */
+        .cta-box { background: #1a1a2e; color: #fff; border-radius: 12px; padding: 32px; text-align: center; margin-top: 32px; }
+        .cta-box h3 { font-size: 20px; margin-bottom: 8px; }
+        .cta-box p { font-size: 13px; opacity: 0.8; margin-bottom: 16px; }
+        .cta-box .btn { display: inline-block; padding: 12px 28px; background: #667eea; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; }
+
+        /* Print button */
+        .print-btn { position: fixed; top: 20px; right: 20px; padding: 10px 20px; background: #667eea; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; z-index: 100; }
+    </style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()">📄 Download PDF</button>
+
+<!-- PAGE 1: Overview -->
+<div class="page">
+    <div class="header">
+        <div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px">
+                <img src="https://aiprojects-p9n2.onrender.com/app/assets/talkent.png" alt="Talkent Assist" style="height:40px;width:auto" />
+            </div>
+            <div class="tagline">AI Chatbot Platform for Businesses</div>
+        </div>
+        <div style="text-align:right;font-size:12px;color:#64748b">
+            Sales Brochure July 2026<br>
+            talkentassist.com
+        </div>
+    </div>
+
+    <div class="hero-box">
+        <h2>Turn Website Visitors into Paying Customers — 24/7</h2>
+        <p>AI chatbots that answer questions, capture leads, and support customers across your website and WhatsApp — in 50+ languages, starting at ₹0.</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="number">60s</div>
+            <div class="label">Setup Time</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">50+</div>
+            <div class="label">Languages</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">24/7</div>
+            <div class="label">Availability</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">90%+</div>
+            <div class="label">Profit Margin</div>
+        </div>
+    </div>
+
+    <h2>Key Features</h2>
+    <div class="features">
+        <div class="feature">
+            <div class="icon">🌐</div>
+            <h4>Auto-Train from Website URL</h4>
+            <p>Paste your URL — AI crawls & learns your business in seconds. No manual uploads.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">🌍</div>
+            <h4>50+ Language Auto-Detection</h4>
+            <p>Bot detects visitor language and responds natively. Hindi, English, Tamil, Arabic & more.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">📋</div>
+            <h4>Lead Capture + Email Alerts</h4>
+            <p>Capture name, email, phone. Get instant email alerts. Send to CRM via webhook.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">🎧</div>
+            <h4>Real-Time Live Chat</h4>
+            <p>AI handles routine queries. Complex issues transfer seamlessly to human agents via real-time WebSocket chat — agents see full conversation history.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">📱</div>
+            <h4>WhatsApp + Web + WordPress</h4>
+            <p>One bot, every channel. WordPress plugin & Shopify install in one click.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">📚</div>
+            <h4>RAG Knowledge Base</h4>
+            <p>Upload PDFs, docs, FAQs. Bot gives accurate answers. KB-Only mode prevents hallucination.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">📊</div>
+            <h4>Analytics + Daily Reports</h4>
+            <p>Track conversations, leads, performance. Get daily email digests.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">🎁</div>
+            <h4>Referral Program</h4>
+            <p>Share & earn. Friends get 200 bonus messages, you get 500 when they upgrade.</p>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 2: Pricing + ROI + Use Cases -->
+<div class="page">
+    <div class="header">
+        <div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px">
+                <img src="https://aiprojects-p9n2.onrender.com/app/assets/talkent.png" alt="Talkent Assist" style="height:36px;width:auto" />
+            </div>
+            <div class="tagline">Pricing & Business Case</div>
+        </div>
+        <div style="text-align:right;font-size:12px;color:#64748b">Page 2</div>
+    </div>
+
+    <h2>Pricing Plans</h2>
+    <table class="pricing-table">
+        <thead>
+            <tr>
+                <th>Plan</th>
+                <th>Price</th>
+                <th>Chatbots</th>
+                <th>Messages/mo</th>
+                <th>Key Features</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Free</strong></td>
+                <td class="highlight">₹0</td>
+                <td>1</td>
+                <td>500</td>
+                <td>Web widget, multilingual, lead capture, URL scraper</td>
+            </tr>
+            <tr>
+                <td><strong>Starter</strong></td>
+                <td class="highlight">₹999/mo</td>
+                <td>2</td>
+                <td>5,000</td>
+                <td>+ WhatsApp, real-time live chat, email alerts, WordPress</td>
+            </tr>
+            <tr>
+                <td><strong>Pro</strong></td>
+                <td class="highlight">₹2,999/mo</td>
+                <td>5</td>
+                <td>15,000</td>
+                <td>+ PDF/RAG, KB-only mode, GPT-4o model, custom branding, Shopify, analytics</td>
+            </tr>
+            <tr>
+                <td><strong>Business</strong></td>
+                <td class="highlight">₹7,999/mo</td>
+                <td>15</td>
+                <td>50,000</td>
+                <td>+ API access, webhooks, 10K KB chunks</td>
+            </tr>
+            <tr>
+                <td><strong>Enterprise</strong></td>
+                <td class="highlight">₹14,999/mo</td>
+                <td>50</td>
+                <td>100,000</td>
+                <td>+ 100K KB chunks, priority support</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Use Cases by Industry</h2>
+    <div class="use-cases">
+        <div class="use-case">
+            <h4>🛒 E-commerce</h4>
+            <p>Answer product questions, track orders, reduce cart abandonment. Capture leads from visitors who don't buy immediately.</p>
+        </div>
+        <div class="use-case">
+            <h4>🏠 Real Estate</h4>
+            <p>Answer property queries 24/7, schedule viewings, capture buyer details. Bot qualifies leads before human follow-up.</p>
+        </div>
+        <div class="use-case">
+            <h4>💻 SaaS & Tech</h4>
+            <p>Onboard users, answer feature questions, reduce support tickets by 60%. Escalate complex issues to agents.</p>
+        </div>
+        <div class="use-case">
+            <h4>🏥 Healthcare</h4>
+            <p>Book appointments, answer FAQs about services, provide clinic hours. Multilingual for diverse patient base.</p>
+        </div>
+        <div class="use-case">
+            <h4>🍕 Restaurants</h4>
+            <p>Share menus, take reservations, answer dietary questions. WhatsApp ordering integration.</p>
+        </div>
+        <div class="use-case">
+            <h4>🎓 Education</h4>
+            <p>Answer admission queries, share course details, capture student leads. Available in regional languages.</p>
+        </div>
+    </div>
+
+    <h2>ROI Calculator — Why This Pays for Itself</h2>
+    <div class="roi-box">
+        <h3>Example: E-commerce Store (Starter Plan ₹999/mo)</h3>
+        <div class="roi-row"><span>Monthly visitors who chat with bot</span><span>~200</span></div>
+        <div class="roi-row"><span>Leads captured (10% conversion)</span><span>20 leads</span></div>
+        <div class="roi-row"><span>Leads that become customers (25%)</span><span>5 sales</span></div>
+        <div class="roi-row"><span>Average order value</span><span>₹2,000</span></div>
+        <div class="roi-row"><span>Monthly revenue from chatbot</span><span>₹10,000</span></div>
+        <div class="roi-row"><span>Chatbot cost</span><span>₹999</span></div>
+        <div class="roi-row"><span><strong>ROI</strong></span><span><strong>10x return</strong></span></div>
+    </div>
+
+    <div class="cta-box">
+        <h3>Ready to Get Started?</h3>
+        <p>Create your AI chatbot in 60 seconds. No credit card. No coding.</p>
+        <a href="https://aiprojects-p9n2.onrender.com/dashboard" class="btn">Start Free Trial →</a>
+        <p style="margin-top:12px;font-size:12px;opacity:0.7">Contact: care@talkentassist.com</p>
+    </div>
+</div>
+
+</body>
+</html>
