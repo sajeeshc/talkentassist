@@ -79,18 +79,23 @@ def init_stripe():
     if stripe is None:
         raise HTTPException(status_code=503, detail="Stripe SDK is not installed. Run pip install -r requirements.txt")
     if not is_stripe_configured():
-        raise HTTPException(status_code=503, detail="Stripe is not configured. Add STRIPE_SECRET_KEY to .env")
+        print("[BILLING] Stripe is not configured. Add STRIPE_SECRET_KEY to .env")
+        raise HTTPException(
+            status_code=503,
+            detail="Payment gateway is temporarily unavailable. Please try again shortly or contact support.",
+        )
     stripe.api_key = settings.stripe_secret_key
 
 
 def init_razorpay():
     """Create a Razorpay API client."""
     if razorpay is None:
-        raise HTTPException(status_code=503, detail="Razorpay SDK is not installed. Run pip install -r requirements.txt")
+        raise HTTPException(status_code=503, detail="Payment gateway is temporarily unavailable. Please contact support.")
     if not is_razorpay_configured():
+        print("[BILLING] Razorpay is not configured. Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET to .env")
         raise HTTPException(
             status_code=503,
-            detail="Razorpay is not configured. Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET to .env",
+            detail="Payment gateway is temporarily unavailable. Please try again shortly or contact support.",
         )
     return razorpay.Client(auth=(settings.razorpay_key_id, settings.razorpay_key_secret))
 
@@ -259,9 +264,10 @@ def get_or_create_razorpay_plan(plan_key: str) -> str:
     except razorpay.errors.BadRequestError as e:
         error_msg = str(e)
         if "Authentication failed" in error_msg:
+            print("[BILLING] Razorpay authentication failed. Check RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in .env")
             raise HTTPException(
-                status_code=503, 
-                detail="Razorpay authentication failed. Please check RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in your .env file."
+                status_code=503,
+                detail="Payment gateway is temporarily unavailable. Please try again shortly or contact support.",
             )
         raise HTTPException(status_code=400, detail=f"Razorpay error: {error_msg}")
     except Exception as e:
@@ -495,7 +501,11 @@ async def create_checkout(
     if provider == "stripe":
         return await create_stripe_checkout(data, user, db)
 
-    raise HTTPException(status_code=503, detail="Billing is not configured. Add Razorpay or Stripe keys to .env")
+    print("[BILLING] Billing is not configured. Add Razorpay or Stripe keys to .env")
+    raise HTTPException(
+        status_code=503,
+        detail="Payment gateway is temporarily unavailable. Please try again shortly or contact support.",
+    )
 
 
 async def create_stripe_checkout(data: SubscriptionUpgrade, user: User, db: AsyncSession):
