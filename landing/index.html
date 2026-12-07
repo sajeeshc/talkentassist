@@ -384,13 +384,13 @@
             <div class="demo-content reveal-left">
                 <h2>Try It Yourself</h2>
                 <p>Chat with our AI assistant, or paste your own website URL to test a live bot trained on your business in seconds.</p>
-                <div style="margin-top: 20px; padding: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px;">
-                    <label for="demo-url" style="display:block; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Test with your website URL</label>
-                    <div style="display:flex; gap: 8px; flex-wrap: wrap;">
-                        <input type="url" id="demo-url" placeholder="https://yourwebsite.com" onkeypress="if(event.key==='Enter')loadDemoSite()" style="flex:1; min-width: 180px; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(15,23,42,0.55); color: #fff; font-size: 14px;" />
-                        <button type="button" id="demo-url-btn" class="btn btn-primary" onclick="loadDemoSite()" style="padding: 10px 16px; white-space: nowrap;">Train Demo Bot</button>
+                <div class="demo-url-card">
+                    <label for="demo-url" class="demo-url-label">Test with your website URL</label>
+                    <div class="demo-url-row">
+                        <input type="url" id="demo-url" placeholder="https://yourwebsite.com" onkeypress="if(event.key==='Enter')loadDemoSite()" />
+                        <button type="button" id="demo-url-btn" class="btn btn-primary" onclick="loadDemoSite()">Train Demo Bot</button>
                     </div>
-                    <div id="demo-url-status" style="margin-top: 8px; font-size: 12px; color: #cbd5e1;"></div>
+                    <div id="demo-url-status" class="demo-url-status"></div>
                 </div>
                 <div class="hero-features" style="margin-top: 20px;">
                     <div class="hero-feature">Instant AI responses</div>
@@ -671,7 +671,7 @@ async function loadDemoSite() {
             <button onclick="askDemo('What products or services are offered?')">Products & services?</button>
             <button onclick="askDemo('How can I contact or get started?')">How to contact?</button>
         `;
-        status.innerHTML = `Ready! Chatting with <strong>${escapeHtml(data.title)}</strong>. <a href="#demo" onclick="resetDemoSite();return false;" style="color:#a5b4fc;text-decoration:underline;margin-left:6px;">Reset</a>`;
+        status.innerHTML = `Ready! Chatting with <strong>${escapeHtml(data.title)}</strong>. <a href="#demo" onclick="resetDemoSite();return false;">Reset</a>`;
     } catch (e) {
         status.textContent = e.message || 'Could not train on that URL.';
     } finally {
