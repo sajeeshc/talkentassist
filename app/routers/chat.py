@@ -22,15 +22,31 @@ from app.services.scraper_service import scrape_website
 
 router = APIRouter(prefix="/api", tags=["Chat"])
 
-# Rate limit for demo chat: 10 requests per minute per IP
-demo_rate_limit = rate_limit(max_requests=10, window_seconds=60)
-demo_scrape_rate_limit = rate_limit(max_requests=5, window_seconds=300)
+# Rate limits & token-protection caps for public demo endpoints
+demo_rate_limit = rate_limit(max_requests=20, window_seconds=3600)  # 20 demo chats/hour per IP
+demo_scrape_rate_limit = rate_limit(max_requests=3, window_seconds=3600)  # 3 URL scrapes/hour per IP
 
 # Ephemeral in-memory store for landing-page "Try With Your Website URL" demos
 _DEMO_SITE_TTL_SECONDS = 1800  # 30 minutes
 _DEMO_SITE_MAX_ENTRIES = 100
 _DEMO_SITE_MAX_CHARS = 8000
+_DEMO_SITE_MAX_MESSAGES = 10
+_DEMO_DAILY_GLOBAL_CAP = 500
 _DEMO_SITES: dict[str, dict] = {}
+_DEMO_DAILY_USAGE = {"day": time.strftime("%Y-%m-%d", time.gmtime()), "count": 0}
+
+
+def _check_and_increment_global_demo_cap() -> None:
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    if _DEMO_DAILY_USAGE["day"] != today:
+        _DEMO_DAILY_USAGE["day"] = today
+        _DEMO_DAILY_USAGE["count"] = 0
+    if _DEMO_DAILY_USAGE["count"] >= _DEMO_DAILY_GLOBAL_CAP:
+        raise HTTPException(
+            status_code=429,
+            detail="Daily demo capacity reached. Sign up free to create your own chatbot!",
+        )
+    _DEMO_DAILY_USAGE["count"] += 1
 
 
 def _prune_demo_sites() -> None:
@@ -119,6 +135,7 @@ async def demo_scrape_site(
         "url": clean_url,
         "title": site_title,
         "content": combined_text,
+        "messages_used": 0,
         "created_at": time.time(),
     }
     return {
@@ -148,12 +165,20 @@ async def demo_chat(
             site = _DEMO_SITES.get(data.site_id)
             if not site:
                 return JSONResponse(status_code=404, content={"detail": "Demo site session expired. Please load your URL again."})
+            if site.get("messages_used", 0) >= _DEMO_SITE_MAX_MESSAGES:
+                return JSONResponse(
+                    status_code=429,
+                    content={"detail": "Demo limit reached for this website (10 messages). Sign up free to deploy your own bot!"},
+                )
+            site["messages_used"] = site.get("messages_used", 0) + 1
             knowledge_context = site["content"]
             system_prompt = (
                 f"You are the AI support assistant for '{site['title']}' ({site['url']}). "
                 "Answer visitor questions concisely and helpfully using the provided website content. "
                 "If something isn't covered in the website content, say so honestly and suggest contacting their team."
             )
+
+        _check_and_increment_global_demo_cap()
 
         response, _ = await generate_response(
             messages=[{"role": "user", "content": data.message}],
