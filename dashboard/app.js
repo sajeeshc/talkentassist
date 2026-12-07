@@ -554,9 +554,10 @@ function formatPlanPrice(price) {
   }
 }
 
-function billingButtonLabel() {
-  if (billingProvider === "razorpay") return "Pay with Razorpay";
-  if (billingProvider === "stripe") return "Upgrade";
+function billingButtonLabel(planName = "") {
+  if (billingProvider === "razorpay" || billingProvider === "stripe") {
+    return planName ? `Upgrade to ${escapeHtml(planName)}` : "Upgrade Plan";
+  }
   if (!isLocalDevelopmentHost()) return "Configure Billing";
   return "Activate (Dev)";
 }
@@ -579,7 +580,7 @@ async function loadPlans() {
         <h3>${plan.name}</h3>
         <div class="price">${formatPlanPrice(plan.price)}<span>/month</span></div>
         <ul>${plan.features.map((f) => `<li>${escapeHtml(f)}</li>`).join("")}</ul>
-        ${sub.plan === key ? '<button class="btn-secondary" disabled>Current Plan</button>' : key === "free" ? "" : `<button class="btn-primary" style="width:auto;padding:10px 24px" onclick="upgradePlan('${key}')">${billingButtonLabel()}</button>`}
+        ${sub.plan === key ? '<button class="btn-secondary" disabled>Current Plan</button>' : key === "free" ? "" : `<button class="btn-primary" style="width:auto;padding:10px 24px" onclick="upgradePlan('${key}')">${billingButtonLabel(plan.name)}</button>`}
       </div>
     `
       )
