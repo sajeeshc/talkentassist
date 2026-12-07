@@ -220,7 +220,7 @@
             <div class="feature-card">
                 <div class="feature-icon">📣</div>
                 <h3>WhatsApp Campaigns</h3>
-                <p>Send personalized, approved WhatsApp templates to opted-in contacts individually. Replies flow straight back to your chatbot, with STOP opt-outs automatically suppressed.</p>
+                <p>Send or schedule personalized, approved WhatsApp templates to opted-in contacts. Replies flow straight back to your chatbot, with STOP opt-outs automatically suppressed.</p>
             </div>
         </div>
     </div>
@@ -383,8 +383,16 @@
         <div class="demo-container">
             <div class="demo-content reveal-left">
                 <h2>Try It Yourself</h2>
-                <p>Chat with our AI assistant right now. Ask anything about Talkent Assist — pricing, features, integrations, or how to get started!</p>
-                <div class="hero-features" style="margin-top: 24px;">
+                <p>Chat with our AI assistant, or paste your own website URL to test a live bot trained on your business in seconds.</p>
+                <div style="margin-top: 20px; padding: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px;">
+                    <label for="demo-url" style="display:block; font-size: 13px; font-weight: 600; margin-bottom: 8px;">Test with your website URL</label>
+                    <div style="display:flex; gap: 8px; flex-wrap: wrap;">
+                        <input type="url" id="demo-url" placeholder="https://yourwebsite.com" onkeypress="if(event.key==='Enter')loadDemoSite()" style="flex:1; min-width: 180px; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(15,23,42,0.55); color: #fff; font-size: 14px;" />
+                        <button type="button" id="demo-url-btn" class="btn btn-primary" onclick="loadDemoSite()" style="padding: 10px 16px; white-space: nowrap;">Train Demo Bot</button>
+                    </div>
+                    <div id="demo-url-status" style="margin-top: 8px; font-size: 12px; color: #cbd5e1;"></div>
+                </div>
+                <div class="hero-features" style="margin-top: 20px;">
                     <div class="hero-feature">Instant AI responses</div>
                     <div class="hero-feature">50+ language support</div>
                     <div class="hero-feature">Smart context understanding</div>
@@ -395,14 +403,14 @@
                 <div class="demo-chat-header">
                     <img src="/app/assets/talkent.png" alt="Talkent Assist" />
                     <div>
-                        <strong>Talkent Assist</strong>
-                        <small>Online • Typically replies instantly</small>
+                        <strong id="demo-bot-title">Talkent Assist</strong>
+                        <small id="demo-bot-subtitle">Online • Typically replies instantly</small>
                     </div>
                 </div>
                 <div class="demo-chat-messages" id="demo-messages">
                     <div class="demo-msg bot">Hi! I'm the Talkent Assist assistant. Ask me anything about our platform — pricing, features, integrations, or how to get started!</div>
                 </div>
-                <div class="demo-suggestions">
+                <div class="demo-suggestions" id="demo-suggestions">
                     <button onclick="askDemo('What features do you offer?')">What features do you offer?</button>
                     <button onclick="askDemo('How much does it cost?')">How much does it cost?</button>
                     <button onclick="askDemo('How do I add it to my site?')">How do I add it to my site?</button>
@@ -627,6 +635,65 @@ async function handleContact(e) {
 }
 
 // Demo chat
+let demoSiteId = null;
+
+async function loadDemoSite() {
+    const urlInput = document.getElementById('demo-url');
+    const btn = document.getElementById('demo-url-btn');
+    const status = document.getElementById('demo-url-status');
+    const rawUrl = (urlInput.value || '').trim();
+    if (!rawUrl) {
+        status.textContent = 'Enter a website URL like https://example.com';
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Training...';
+    status.textContent = 'Reading your website pages...';
+
+    try {
+        const response = await fetch('/api/chat/demo/scrape', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: rawUrl })
+        });
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.detail || 'Could not load that website.');
+        }
+
+        demoSiteId = data.site_id;
+        document.getElementById('demo-bot-title').textContent = data.title || 'Your Website Bot';
+        document.getElementById('demo-bot-subtitle').textContent = `Trained on ${data.pages_scraped} page(s) • Live preview`;
+        document.getElementById('demo-messages').innerHTML = `<div class="demo-msg bot">Hi! I've just read <strong>${escapeHtml(data.title || data.url)}</strong>. Ask me anything about this website!</div>`;
+        document.getElementById('demo-suggestions').innerHTML = `
+            <button onclick="askDemo('What does this business do?')">What does this business do?</button>
+            <button onclick="askDemo('What products or services are offered?')">Products & services?</button>
+            <button onclick="askDemo('How can I contact or get started?')">How to contact?</button>
+        `;
+        status.innerHTML = `Ready! Chatting with <strong>${escapeHtml(data.title)}</strong>. <a href="#demo" onclick="resetDemoSite();return false;" style="color:#a5b4fc;text-decoration:underline;margin-left:6px;">Reset</a>`;
+    } catch (e) {
+        status.textContent = e.message || 'Could not train on that URL.';
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Train Demo Bot';
+    }
+}
+
+function resetDemoSite() {
+    demoSiteId = null;
+    document.getElementById('demo-url').value = '';
+    document.getElementById('demo-url-status').textContent = '';
+    document.getElementById('demo-bot-title').textContent = 'Talkent Assist';
+    document.getElementById('demo-bot-subtitle').textContent = 'Online • Typically replies instantly';
+    document.getElementById('demo-messages').innerHTML = `<div class="demo-msg bot">Hi! I'm the Talkent Assist assistant. Ask me anything about our platform — pricing, features, integrations, or how to get started!</div>`;
+    document.getElementById('demo-suggestions').innerHTML = `
+        <button onclick="askDemo('What features do you offer?')">What features do you offer?</button>
+        <button onclick="askDemo('How much does it cost?')">How much does it cost?</button>
+        <button onclick="askDemo('How do I add it to my site?')">How do I add it to my site?</button>
+    `;
+}
+
 async function sendDemoMessage() {
     const input = document.getElementById('demo-input');
     const message = input.value.trim();
@@ -645,7 +712,7 @@ async function sendDemoMessage() {
         const response = await fetch('/api/chat/demo', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ message })
+            body: JSON.stringify({ message, site_id: demoSiteId })
         });
         const data = await response.json();
 

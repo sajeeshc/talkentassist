@@ -100,6 +100,8 @@ async def run_migrations():
         ("subscriptions", "broadcast_used", "ALTER TABLE subscriptions ADD COLUMN broadcast_used INTEGER DEFAULT 0"),
         ("subscriptions", "broadcast_limit", "ALTER TABLE subscriptions ADD COLUMN broadcast_limit INTEGER DEFAULT 0"),
         ("broadcasts", "skipped_not_opted_in", "ALTER TABLE broadcasts ADD COLUMN skipped_not_opted_in INTEGER DEFAULT 0"),
+        ("broadcasts", "scheduled_at", "ALTER TABLE broadcasts ADD COLUMN scheduled_at TIMESTAMP"),
+        ("broadcasts", "recipients_payload", "ALTER TABLE broadcasts ADD COLUMN recipients_payload JSON"),
     ]
 
     async with engine.begin() as conn:

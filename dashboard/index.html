@@ -522,7 +522,7 @@
 
                 <div class="card" style="margin-bottom:20px">
                     <label style="font-weight:600;font-size:14px">Select WhatsApp-connected bot</label>
-                    <select id="bc-bot" onchange="loadBroadcastQuota(); loadBroadcastContacts(); loadContacts()" style="width:100%;padding:10px;margin-top:8px;border:1px solid #e2e8f0;border-radius:8px"></select>
+                    <select id="bc-bot" onchange="loadBroadcastQuota(); loadBroadcastContacts(); loadContacts(); loadBroadcastHistory()" style="width:100%;padding:10px;margin-top:8px;border:1px solid #e2e8f0;border-radius:8px"></select>
                     <div id="bc-quota" style="margin-top:12px;font-size:14px;color:#64748b"></div>
                     <div id="bc-not-connected" style="display:none;margin-top:12px;padding:12px 14px;background:#fef3c7;color:#92400e;border-radius:8px;font-size:13px">
                         This bot has no WhatsApp connection. Connect WhatsApp in the bot's settings first.
@@ -570,6 +570,12 @@
                             </div>
                         </div>
 
+                        <div style="margin-top:16px">
+                            <label for="bc-schedule" style="font-weight:600;font-size:14px;display:block">Schedule for later (optional)</label>
+                            <input id="bc-schedule" type="datetime-local" style="width:100%;max-width:320px;padding:10px;margin-top:6px;border:1px solid #e2e8f0;border-radius:8px" />
+                            <div style="font-size:12px;color:#64748b;margin-top:4px">Leave empty to send immediately, or pick a future date &amp; time.</div>
+                        </div>
+
                         <label style="display:flex;align-items:flex-start;gap:10px;margin-top:16px;font-size:13px;color:#334155;cursor:pointer">
                             <input type="checkbox" id="bc-consent" style="margin-top:2px" />
                             <span>I confirm every recipient has <strong>opted in</strong> to receive WhatsApp messages from this business. Sending to people who haven't consented can get your WhatsApp number <strong>banned by Meta</strong>.</span>
@@ -577,6 +583,14 @@
 
                         <button id="bc-send" class="btn-primary" style="margin-top:16px;width:auto;padding:12px 28px" onclick="sendBroadcast()">Send Campaign</button>
                         <div id="bc-result" style="margin-top:16px"></div>
+                    </div>
+
+                    <div class="card" style="margin-top:16px">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px">
+                            <h2 style="margin:0;font-size:16px">Scheduled &amp; Recent Campaigns</h2>
+                            <button type="button" class="btn-secondary" onclick="loadBroadcastHistory()">Refresh</button>
+                        </div>
+                        <div id="bc-history"><p style="color:#64748b;font-size:13px">Loading campaigns…</p></div>
                     </div>
                 </div>
 

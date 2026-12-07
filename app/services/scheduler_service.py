@@ -23,11 +23,13 @@ settings = get_settings()
 try:
     from apscheduler.schedulers.asyncio import AsyncIOScheduler
     from apscheduler.triggers.cron import CronTrigger
+    from apscheduler.triggers.interval import IntervalTrigger
     SCHEDULER_AVAILABLE = True
 except ImportError:
     SCHEDULER_AVAILABLE = False
     AsyncIOScheduler = None
     CronTrigger = None
+    IntervalTrigger = None
 
 scheduler = None
 
@@ -116,6 +118,17 @@ async def send_daily_digests():
         return {"eligible_users": len(users), "sent": sent}
 
 
+async def run_scheduled_broadcasts():
+    """Dispatch any WhatsApp broadcasts whose scheduled_at has arrived."""
+    try:
+        from app.routers.broadcasts import dispatch_due_broadcasts
+        count = await dispatch_due_broadcasts()
+        if count:
+            print(f"[SCHEDULER] Dispatched {count} scheduled WhatsApp broadcast(s).")
+    except Exception as e:
+        print(f"[SCHEDULER] Scheduled broadcast check failed: {e}")
+
+
 def start_scheduler():
     """Start the background scheduler."""
     global scheduler
@@ -138,7 +151,17 @@ def start_scheduler():
         name="Send daily digest emails",
         replace_existing=True,
     )
-    
+
+    # Check for due scheduled WhatsApp broadcasts every 30 seconds
+    scheduler.add_job(
+        run_scheduled_broadcasts,
+        IntervalTrigger(seconds=30),
+        id="scheduled_broadcasts",
+        name="Dispatch scheduled WhatsApp broadcasts",
+        max_instances=1,
+        replace_existing=True,
+    )
+
     scheduler.start()
     print("[SCHEDULER] Background scheduler started. Daily digest will run at 09:00 UTC.")
 

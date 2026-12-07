@@ -2044,6 +2044,7 @@ async function loadBroadcasts() {
       contacts._wired = true;
     }
     await loadBroadcastQuota();
+    await loadBroadcastHistory();
   } catch (e) { console.error("loadBroadcasts:", e); }
 }
 
@@ -2255,19 +2256,47 @@ async function sendBroadcast() {
     ? [...document.querySelectorAll("#bc-saved-contacts .bc-contact-check:checked:not(:disabled)")].map(el => el.value)
     : [];
   const consent = document.getElementById("bc-consent").checked;
+  const scheduleRaw = (document.getElementById("bc-schedule")?.value || "").trim();
   const result = document.getElementById("bc-result");
 
   if (!template) { result.innerHTML = warnBox("Enter your approved template name."); return; }
   if (!recipients.length && !contactIds.length) { result.innerHTML = warnBox("Add or select at least one recipient."); return; }
   if (!consent) { result.innerHTML = warnBox("Please confirm recipients have opted in before sending."); return; }
 
+  let scheduledAt = null;
+  if (scheduleRaw) {
+    const dt = new Date(scheduleRaw);
+    if (Number.isNaN(dt.getTime()) || dt.getTime() <= Date.now()) {
+      result.innerHTML = warnBox("Scheduled date & time must be in the future.");
+      return;
+    }
+    scheduledAt = dt.toISOString();
+  }
+
   const btn = document.getElementById("bc-send");
-  btn.disabled = true; const label = btn.textContent; btn.textContent = "Sending…";
+  btn.disabled = true; const label = btn.textContent; btn.textContent = scheduledAt ? "Scheduling…" : "Sending…";
   try {
     const r = await api(`/whatsapp/${botId}/broadcast`, {
       method: "POST",
-      body: JSON.stringify({ template_name: template, language, recipients, contact_ids: contactIds }),
+      body: JSON.stringify({ template_name: template, language, recipients, contact_ids: contactIds, scheduled_at: scheduledAt }),
     });
+    if (r.status === "scheduled") {
+      const when = r.scheduled_at ? new Date(r.scheduled_at).toLocaleString() : scheduleRaw;
+      result.innerHTML = `
+        <div class="card" style="border-left:4px solid #0ea5e9">
+          <strong>Campaign scheduled for ${escapeHtml(when)}.</strong>
+          <div style="margin-top:8px;font-size:14px;color:#334155">
+            Recipients: <strong>${r.valid_recipients}</strong> ·
+            Skipped (opted out): <strong>${(r.skipped_opted_out || []).length}</strong> ·
+            Skipped (no consent record): <strong>${(r.skipped_not_opted_in || []).length}</strong> ·
+            Invalid: <strong>${(r.invalid_numbers || []).length}</strong>
+          </div>
+        </div>`;
+      if (document.getElementById("bc-schedule")) document.getElementById("bc-schedule").value = "";
+      loadBroadcastQuota();
+      loadBroadcastHistory();
+      return;
+    }
     // Campaign is queued and sent in the background — poll for progress.
     result.innerHTML = `
       <div class="card" style="border-left:4px solid #6366f1">
@@ -2282,10 +2311,56 @@ async function sendBroadcast() {
       </div>`;
     pollBroadcastStatus(botId, r.broadcast_id);
     loadBroadcastQuota();
+    loadBroadcastHistory();
   } catch (e) {
     result.innerHTML = warnBox(e.message || "Send failed.");
   } finally {
     btn.disabled = false; btn.textContent = label;
+  }
+}
+
+async function loadBroadcastHistory() {
+  const botId = currentBroadcastBotId();
+  const box = document.getElementById("bc-history");
+  if (!botId || !box) return;
+  try {
+    const data = await api(`/whatsapp/${botId}/broadcasts`);
+    const items = data.broadcasts || [];
+    if (!items.length) {
+      box.innerHTML = '<p style="color:#64748b;font-size:13px">No campaigns yet.</p>';
+      return;
+    }
+    box.innerHTML = items.map(b => {
+      const when = b.scheduled_at
+        ? `Scheduled: ${new Date(b.scheduled_at).toLocaleString()}`
+        : (b.created_at ? new Date(b.created_at).toLocaleString() : "");
+      const cancelBtn = b.status === "scheduled"
+        ? `<button type="button" class="btn-secondary" style="padding:4px 10px;font-size:12px" onclick="cancelScheduledBroadcast('${encodeURIComponent(b.id)}')">Cancel</button>`
+        : "";
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:8px;font-size:13px">
+          <div>
+            <strong>${escapeHtml(b.template)}</strong>
+            <span style="margin-left:8px;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:#334155;font-size:11px;text-transform:uppercase">${escapeHtml(b.status)}</span>
+            <div style="color:#64748b;font-size:12px;margin-top:4px">Total: ${b.total} · Sent: ${b.sent} · Failed: ${b.failed}${when ? ` · ${escapeHtml(when)}` : ""}</div>
+          </div>
+          ${cancelBtn}
+        </div>`;
+    }).join("");
+  } catch (e) {
+    box.innerHTML = warnBox(e.message || "Could not load campaigns.");
+  }
+}
+
+async function cancelScheduledBroadcast(broadcastIdEnc) {
+  const botId = currentBroadcastBotId();
+  if (!botId) return;
+  try {
+    await api(`/whatsapp/${botId}/broadcast/${decodeURIComponent(broadcastIdEnc)}/cancel`, { method: "POST" });
+    loadBroadcastQuota();
+    loadBroadcastHistory();
+  } catch (e) {
+    alert(e.message || "Could not cancel scheduled campaign.");
   }
 }
 

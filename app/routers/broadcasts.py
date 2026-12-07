@@ -49,6 +49,7 @@ class BroadcastRequest(BaseModel):
     language: str = "en"
     recipients: list[BroadcastRecipient] = Field(default_factory=list)
     contact_ids: list[str] = Field(default_factory=list)
+    scheduled_at: datetime | None = None
 
 
 def _normalize_phone(raw: str) -> str | None:
@@ -111,6 +112,7 @@ async def _run_broadcast(
             bc.sent = sent
             bc.failed = failed
             bc.failures = failures[:MAX_STORED_FAILURES]
+            bc.recipients_payload = None
             bc.updated_at = datetime.now(timezone.utc)
         if refund:
             sub = (await db.execute(select(Subscription).where(Subscription.user_id == user_id))).scalar_one_or_none()
@@ -219,6 +221,19 @@ async def send_broadcast(
         )
 
     reserved = len(valid)
+    recipients_payload = [{"phone": r.phone, "params": r.params} for r in valid]
+
+    # Validate optional schedule timestamp
+    scheduled_at: datetime | None = None
+    if data.scheduled_at is not None:
+        scheduled_at = data.scheduled_at
+        if scheduled_at.tzinfo is None:
+            scheduled_at = scheduled_at.replace(tzinfo=timezone.utc)
+        else:
+            scheduled_at = scheduled_at.astimezone(timezone.utc)
+        if scheduled_at <= datetime.now(timezone.utc):
+            raise HTTPException(status_code=400, detail="scheduled_at must be in the future")
+
     sub.broadcast_used = (sub.broadcast_used or 0) + reserved
 
     bc = Broadcast(
@@ -226,7 +241,9 @@ async def send_broadcast(
         user_id=user.id,
         template_name=data.template_name.strip(),
         language=data.language,
-        status="queued",
+        status="scheduled" if scheduled_at else "queued",
+        scheduled_at=scheduled_at,
+        recipients_payload=recipients_payload if scheduled_at else None,
         total=reserved,
         skipped_opted_out=len(skipped_opted_out),
         skipped_not_opted_in=len(skipped_not_opted_in),
@@ -239,20 +256,22 @@ async def send_broadcast(
     # Commit the reservation + campaign row before the background task starts.
     await db.commit()
 
-    # Detached background send so the request returns immediately (no timeout on big lists).
-    asyncio.create_task(_run_broadcast(
-        broadcast_id=broadcast_id,
-        user_id=user.id,
-        phone_number_id=bot.whatsapp_phone_id,
-        api_token=bot.whatsapp_api_token,
-        template_name=data.template_name.strip(),
-        language=data.language,
-        recipients=[{"phone": r.phone, "params": r.params} for r in valid],
-        reserved=reserved,
-    ))
+    if not scheduled_at:
+        # Detached background send so the request returns immediately (no timeout on big lists).
+        asyncio.create_task(_run_broadcast(
+            broadcast_id=broadcast_id,
+            user_id=user.id,
+            phone_number_id=bot.whatsapp_phone_id,
+            api_token=bot.whatsapp_api_token,
+            template_name=data.template_name.strip(),
+            language=data.language,
+            recipients=recipients_payload,
+            reserved=reserved,
+        ))
 
     return {
-        "status": "queued",
+        "status": "scheduled" if scheduled_at else "queued",
+        "scheduled_at": scheduled_at.isoformat() if scheduled_at else None,
         "broadcast_id": broadcast_id,
         "template": data.template_name.strip(),
         "requested": len(data.recipients) if data.recipients else len(data.contact_ids),
@@ -280,6 +299,7 @@ async def broadcast_status(
         "id": bc.id,
         "status": bc.status,
         "template": bc.template_name,
+        "scheduled_at": bc.scheduled_at.isoformat() if bc.scheduled_at else None,
         "total": bc.total,
         "sent": bc.sent,
         "failed": bc.failed,
@@ -289,6 +309,83 @@ async def broadcast_status(
         "failures": bc.failures or [],
         "created_at": bc.created_at.isoformat() if bc.created_at else None,
     }
+
+
+@router.post("/{bot_id}/broadcast/{broadcast_id}/cancel")
+async def cancel_scheduled_broadcast(
+    bot_id: str,
+    broadcast_id: str,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Cancel a scheduled broadcast before it runs and refund its reserved quota."""
+    bc = (await db.execute(select(Broadcast).where(Broadcast.id == broadcast_id))).scalar_one_or_none()
+    if not bc or bc.bot_id != bot_id or bc.user_id != user.id:
+        raise HTTPException(status_code=404, detail="Broadcast not found")
+    if bc.status != "scheduled":
+        raise HTTPException(status_code=400, detail=f"Cannot cancel broadcast with status '{bc.status}'")
+
+    bc.status = "cancelled"
+    bc.recipients_payload = None
+    bc.updated_at = datetime.now(timezone.utc)
+
+    sub = (await db.execute(select(Subscription).where(Subscription.user_id == user.id))).scalar_one_or_none()
+    if sub and bc.total:
+        sub.broadcast_used = max(0, (sub.broadcast_used or 0) - bc.total)
+
+    await db.commit()
+    return {
+        "status": "cancelled",
+        "broadcast_id": bc.id,
+        "broadcast_used": sub.broadcast_used if sub else 0,
+        "broadcast_limit": sub.broadcast_limit if sub else 0,
+    }
+
+
+async def dispatch_due_broadcasts() -> int:
+    """Find scheduled broadcasts whose scheduled_at <= now and start them."""
+    now = datetime.now(timezone.utc)
+    to_launch: list[dict] = []
+
+    async with async_session() as db:
+        rows = await db.execute(
+            select(Broadcast)
+            .where(Broadcast.status == "scheduled", Broadcast.scheduled_at <= now)
+            .order_by(Broadcast.scheduled_at.asc())
+            .limit(20)
+        )
+        due = rows.scalars().all()
+        for bc in due:
+            bot = (await db.execute(select(Bot).where(Bot.id == bc.bot_id))).scalar_one_or_none()
+            if not bot or not bot.whatsapp_connected or not bot.whatsapp_phone_id or not bot.whatsapp_api_token:
+                bc.status = "failed"
+                bc.failures = [{"phone": "-", "error": "WhatsApp disconnected before scheduled send"}]
+                bc.recipients_payload = None
+                bc.updated_at = now
+                sub = (await db.execute(select(Subscription).where(Subscription.user_id == bc.user_id))).scalar_one_or_none()
+                if sub and bc.total:
+                    sub.broadcast_used = max(0, (sub.broadcast_used or 0) - bc.total)
+                continue
+
+            recipients = bc.recipients_payload or []
+            bc.status = "running"
+            bc.updated_at = now
+            to_launch.append({
+                "broadcast_id": bc.id,
+                "user_id": bc.user_id,
+                "phone_number_id": bot.whatsapp_phone_id,
+                "api_token": bot.whatsapp_api_token,
+                "template_name": bc.template_name,
+                "language": bc.language,
+                "recipients": recipients,
+                "reserved": bc.total,
+            })
+        if due:
+            await db.commit()
+
+    for job in to_launch:
+        asyncio.create_task(_run_broadcast(**job))
+    return len(to_launch)
 
 
 @router.get("/{bot_id}/broadcasts")
@@ -307,6 +404,7 @@ async def list_broadcasts(
         "broadcasts": [
             {
                 "id": b.id, "status": b.status, "template": b.template_name,
+                "scheduled_at": b.scheduled_at.isoformat() if b.scheduled_at else None,
                 "total": b.total, "sent": b.sent, "failed": b.failed,
                 "skipped_opted_out": b.skipped_opted_out,
                 "skipped_not_opted_in": b.skipped_not_opted_in,

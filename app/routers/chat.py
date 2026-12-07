@@ -1,8 +1,14 @@
-from fastapi import APIRouter, Depends, Request
+import ipaddress
+import socket
+import time
+import traceback
+import uuid
+from urllib.parse import urlparse
+
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 from pydantic import BaseModel
-import traceback
 
 from app.database import get_db
 from app.schemas.conversation import ChatRequest, ChatResponse, ConversationResponse, ConversationDetailResponse
@@ -12,16 +18,63 @@ from app.middleware.auth import get_current_user
 from app.middleware.rate_limit import rate_limit
 from app.models.user import User
 from app.services.ai_service import generate_response
+from app.services.scraper_service import scrape_website
 
 router = APIRouter(prefix="/api", tags=["Chat"])
 
 # Rate limit for demo chat: 10 requests per minute per IP
 demo_rate_limit = rate_limit(max_requests=10, window_seconds=60)
+demo_scrape_rate_limit = rate_limit(max_requests=5, window_seconds=300)
+
+# Ephemeral in-memory store for landing-page "Try With Your Website URL" demos
+_DEMO_SITE_TTL_SECONDS = 1800  # 30 minutes
+_DEMO_SITE_MAX_ENTRIES = 100
+_DEMO_SITE_MAX_CHARS = 8000
+_DEMO_SITES: dict[str, dict] = {}
+
+
+def _prune_demo_sites() -> None:
+    now = time.time()
+    expired = [k for k, v in _DEMO_SITES.items() if now - v["created_at"] > _DEMO_SITE_TTL_SECONDS]
+    for k in expired:
+        _DEMO_SITES.pop(k, None)
+    while len(_DEMO_SITES) >= _DEMO_SITE_MAX_ENTRIES:
+        oldest_key = min(_DEMO_SITES, key=lambda k: _DEMO_SITES[k]["created_at"])
+        _DEMO_SITES.pop(oldest_key, None)
+
+
+def _validate_public_url(raw_url: str) -> str:
+    """Ensure URL is http(s) and does not resolve to local/private networks (SSRF protection)."""
+    url = (raw_url or "").strip()
+    if not url:
+        raise HTTPException(status_code=400, detail="Website URL is required")
+    if not url.startswith(("http://", "https://")):
+        url = f"https://{url}"
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").strip().lower()
+    if parsed.scheme not in ("http", "https") or not host:
+        raise HTTPException(status_code=400, detail="Enter a valid http:// or https:// URL")
+    if host in ("localhost", "127.0.0.1", "::1", "0.0.0.0"):
+        raise HTTPException(status_code=400, detail="Local or private URLs are not allowed")
+    try:
+        infos = socket.getaddrinfo(host, None)
+        for info in infos:
+            ip = ipaddress.ip_address(info[4][0])
+            if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast:
+                raise HTTPException(status_code=400, detail="Local or private URLs are not allowed")
+    except socket.gaierror:
+        raise HTTPException(status_code=400, detail="Could not resolve website domain")
+    return url
 
 
 # --- Demo chat endpoint (for landing page) ---
+class DemoScrapeRequest(BaseModel):
+    url: str
+
+
 class DemoRequest(BaseModel):
     message: str
+    site_id: str | None = None
 
 
 DEMO_SYSTEM_PROMPT = """You are a helpful assistant for Talkent Assist, an AI chatbot platform. Answer questions about the platform concisely.
@@ -38,6 +91,44 @@ Key information:
 Keep responses brief and helpful. If asked about something unrelated to Talkent Assist, politely redirect to the platform features."""
 
 
+@router.post("/chat/demo/scrape")
+async def demo_scrape_site(
+    data: DemoScrapeRequest,
+    request: Request,
+    _rate_limit: None = Depends(demo_scrape_rate_limit),
+):
+    """Scrape up to 3 public pages so visitors can test a live bot on their own website."""
+    clean_url = _validate_public_url(data.url)
+    try:
+        pages = await scrape_website(clean_url, max_pages=3)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Could not read website: {str(e)[:160]}")
+
+    if not pages:
+        raise HTTPException(status_code=400, detail="No readable text content found on that website")
+
+    combined_parts = []
+    for p in pages:
+        combined_parts.append(f"Page: {p.get('title') or p.get('url')}\n{p.get('text', '')}")
+    combined_text = "\n\n---\n\n".join(combined_parts)[:_DEMO_SITE_MAX_CHARS]
+    site_title = (pages[0].get("title") or urlparse(clean_url).netloc).strip()[:120]
+
+    _prune_demo_sites()
+    site_id = str(uuid.uuid4())[:12]
+    _DEMO_SITES[site_id] = {
+        "url": clean_url,
+        "title": site_title,
+        "content": combined_text,
+        "created_at": time.time(),
+    }
+    return {
+        "site_id": site_id,
+        "title": site_title,
+        "url": clean_url,
+        "pages_scraped": len(pages),
+    }
+
+
 @router.post("/chat/demo")
 async def demo_chat(
     data: DemoRequest,
@@ -50,12 +141,27 @@ async def demo_chat(
         if detect_handoff_intent(data.message):
             return {"response": "In a live deployment, I would connect you to a human agent right now! 🎧 This is a demo — to enable Live Agent Handoff, create your bot and embed the widget on your site."}
 
+        system_prompt = DEMO_SYSTEM_PROMPT
+        knowledge_context = None
+        if data.site_id:
+            _prune_demo_sites()
+            site = _DEMO_SITES.get(data.site_id)
+            if not site:
+                return JSONResponse(status_code=404, content={"detail": "Demo site session expired. Please load your URL again."})
+            knowledge_context = site["content"]
+            system_prompt = (
+                f"You are the AI support assistant for '{site['title']}' ({site['url']}). "
+                "Answer visitor questions concisely and helpfully using the provided website content. "
+                "If something isn't covered in the website content, say so honestly and suggest contacting their team."
+            )
+
         response, _ = await generate_response(
             messages=[{"role": "user", "content": data.message}],
-            system_prompt=DEMO_SYSTEM_PROMPT,
+            system_prompt=system_prompt,
             model="gpt-4o-mini",
             temperature=0.7,
             max_tokens=300,
+            knowledge_context=knowledge_context,
         )
         return {"response": response}
     except Exception as e:
