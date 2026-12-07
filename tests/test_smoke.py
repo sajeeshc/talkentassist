@@ -61,6 +61,7 @@ class SmokeTests(unittest.TestCase):
     def test_auth_bot_crud_and_non_admin_blocked(self):
         reg = self.client.post(
             "/api/auth/register",
+            headers={"X-Forwarded-For": "10.0.0.1"},
             json={
                 "email": "smoke@example.com",
                 "password": "Password123!",
@@ -111,6 +112,7 @@ class SmokeTests(unittest.TestCase):
 
         reg = self.client.post(
             "/api/auth/register",
+            headers={"X-Forwarded-For": "10.0.0.2"},
             json={
                 "email": "sched@example.com",
                 "password": "Password123!",
@@ -187,6 +189,94 @@ class SmokeTests(unittest.TestCase):
         self.assertEqual(cancel.status_code, 200, cancel.text)
         self.assertEqual(cancel.json()["status"], "cancelled")
         self.assertEqual(cancel.json()["broadcast_used"], 0)
+
+    def test_idor_conversation_and_livechat_resolve_blocked(self):
+        import asyncio
+        from app.database import async_session
+        from app.models.conversation import Conversation
+
+        # User A creates bot + conversation
+        reg_a = self.client.post(
+            "/api/auth/register",
+            headers={"X-Forwarded-For": "10.0.0.3"},
+            json={"email": "owner_a@example.com", "password": "Password123!", "company_name": "A"},
+        )
+        self.assertEqual(reg_a.status_code, 200, reg_a.text)
+        headers_a = {"Authorization": f"Bearer {reg_a.json()['access_token']}"}
+        bot_a = self.client.post("/api/bots/", headers=headers_a, json={"name": "Bot A"}).json()
+
+        async def _create_conv():
+            async with async_session() as db:
+                conv = Conversation(bot_id=bot_a["id"], session_id="sess-a-1", channel="web", status="waiting")
+                db.add(conv)
+                await db.commit()
+                await db.refresh(conv)
+                return conv.id
+
+        conv_id = asyncio.run(_create_conv())
+
+        # User B tries to read or resolve User A's conversation
+        reg_b = self.client.post(
+            "/api/auth/register",
+            headers={"X-Forwarded-For": "10.0.0.4"},
+            json={"email": "attacker_b@example.com", "password": "Password123!", "company_name": "B"},
+        )
+        self.assertEqual(reg_b.status_code, 200, reg_b.text)
+        headers_b = {"Authorization": f"Bearer {reg_b.json()['access_token']}"}
+
+        self.assertEqual(self.client.get(f"/api/conversations/{conv_id}", headers=headers_b).status_code, 404)
+        self.assertEqual(self.client.post(f"/api/livechat/resolve/{conv_id}", headers=headers_b).status_code, 403)
+
+        # Owner A can read and resolve their own conversation
+        self.assertEqual(self.client.get(f"/api/conversations/{conv_id}", headers=headers_a).status_code, 200)
+        self.assertEqual(self.client.post(f"/api/livechat/resolve/{conv_id}", headers=headers_a).status_code, 200)
+
+    def test_bot_scrape_ssrf_blocked(self):
+        reg = self.client.post(
+            "/api/auth/register",
+            headers={"X-Forwarded-For": "10.0.0.5"},
+            json={"email": "ssrf@example.com", "password": "Password123!", "company_name": "SSRF"},
+        )
+        self.assertEqual(reg.status_code, 200, reg.text)
+        headers = {"Authorization": f"Bearer {reg.json()['access_token']}"}
+        bot_id = self.client.post("/api/bots/", headers=headers, json={"name": "SSRF Bot"}).json()["id"]
+
+        for bad_url in ("http://127.0.0.1:8000", "http://169.254.169.254/latest/meta-data"):
+            res = self.client.post(f"/api/bots/{bot_id}/scrape-url", headers=headers, json={"url": bad_url})
+            self.assertEqual(res.status_code, 400, f"Expected 400 for {bad_url}, got {res.status_code}")
+
+    def test_whatsapp_webhook_hmac_signature_when_secret_set(self):
+        import hashlib
+        import hmac
+        from app.config import get_settings
+
+        settings = get_settings()
+        orig = settings.whatsapp_app_secret
+        settings.whatsapp_app_secret = "test-meta-secret"
+        try:
+            payload = b'{"entry":[]}'
+            # Missing / bad signature -> 403
+            self.assertEqual(self.client.post("/api/webhooks/whatsapp", content=payload).status_code, 403)
+            self.assertEqual(
+                self.client.post(
+                    "/api/webhooks/whatsapp",
+                    content=payload,
+                    headers={"X-Hub-Signature-256": "sha256=bad"},
+                ).status_code,
+                403,
+            )
+            # Valid signature -> 200
+            sig = "sha256=" + hmac.new(b"test-meta-secret", payload, hashlib.sha256).hexdigest()
+            self.assertEqual(
+                self.client.post(
+                    "/api/webhooks/whatsapp",
+                    content=payload,
+                    headers={"X-Hub-Signature-256": sig},
+                ).status_code,
+                200,
+            )
+        finally:
+            settings.whatsapp_app_secret = orig
 
 
 if __name__ == "__main__":

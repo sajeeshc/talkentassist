@@ -362,6 +362,10 @@ async def resolve_conversation(
     if not conversation:
         raise HTTPException(status_code=404, detail="Conversation not found")
 
+    bot = (await db.execute(select(Bot).where(Bot.id == conversation.bot_id))).scalar_one_or_none()
+    if not bot or bot.owner_id != user.id:
+        raise HTTPException(status_code=403, detail="Not authorized")
+
     await db.execute(
         update(Conversation)
         .where(Conversation.id == conversation_id)

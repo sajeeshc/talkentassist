@@ -298,12 +298,15 @@ async def get_conversations(db: AsyncSession, bot_id: str, limit: int = 50, offs
     return output
 
 
-async def get_conversation_detail(db: AsyncSession, conversation_id: str) -> dict:
-    result = await db.execute(
+async def get_conversation_detail(db: AsyncSession, conversation_id: str, owner_id: str | None = None) -> dict:
+    query = (
         select(Conversation)
         .options(selectinload(Conversation.messages))
         .where(Conversation.id == conversation_id)
     )
+    if owner_id is not None:
+        query = query.join(Bot, Conversation.bot_id == Bot.id).where(Bot.owner_id == owner_id)
+    result = await db.execute(query)
     conv = result.scalar_one_or_none()
     if not conv:
         raise HTTPException(status_code=404, detail="Conversation not found")

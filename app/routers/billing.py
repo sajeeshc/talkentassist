@@ -662,6 +662,8 @@ async def stripe_webhook(request: Request, db: AsyncSession = Depends(get_db)):
             event = stripe.Webhook.construct_event(payload, sig_header, settings.stripe_webhook_secret)
         except (ValueError, stripe.error.SignatureVerificationError):
             raise HTTPException(status_code=400, detail="Invalid webhook signature")
+    elif settings.app_env == "production":
+        raise HTTPException(status_code=503, detail="Stripe webhook secret is not configured")
     else:
         try:
             event = json.loads(payload)
@@ -719,6 +721,8 @@ async def razorpay_webhook(request: Request, db: AsyncSession = Depends(get_db))
     if settings.razorpay_webhook_secret and "your" not in settings.razorpay_webhook_secret.lower():
         if not sig_header or not verify_razorpay_webhook_signature(payload, sig_header):
             raise HTTPException(status_code=400, detail="Invalid Razorpay webhook signature")
+    elif settings.app_env == "production":
+        raise HTTPException(status_code=503, detail="Razorpay webhook secret is not configured")
 
     try:
         event = json.loads(payload)

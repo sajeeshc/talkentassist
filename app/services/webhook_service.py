@@ -16,8 +16,10 @@ async def fire_webhook(url: str, event: str, payload: dict):
     }
 
     try:
+        from app.services.scraper_service import validate_public_url
+        safe_url = validate_public_url(url)
         async with httpx.AsyncClient(timeout=10) as client:
-            await client.post(url, json=data, headers={
+            await client.post(safe_url, json=data, headers={
                 "Content-Type": "application/json",
                 "User-Agent": "TalkentAssist-Webhook/1.0",
             })

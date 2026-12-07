@@ -1,3 +1,4 @@
+import secrets
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select, func, desc, text
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -28,7 +29,10 @@ async def setup_admin(
     secret: str = Query(...),
     email: str = Query(...),
 ):
-    if secret != get_settings().secret_key:
+    cfg = get_settings()
+    if cfg.app_env == "production":
+        raise HTTPException(status_code=403, detail="Admin setup endpoint is disabled in production")
+    if not secrets.compare_digest(secret, cfg.secret_key):
         raise HTTPException(status_code=403, detail="Invalid secret")
     user = (await db.execute(select(User).where(User.email == email))).scalar_one_or_none()
     if not user:

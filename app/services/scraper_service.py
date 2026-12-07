@@ -1,8 +1,35 @@
 """Website scraper service — crawl a URL and extract text for knowledge base."""
+import ipaddress
 import re
+import socket
 from urllib.parse import urljoin, urlparse
 import httpx
 from html.parser import HTMLParser
+from fastapi import HTTPException
+
+
+def validate_public_url(raw_url: str) -> str:
+    """Ensure URL is http(s) and does not resolve to local/private networks (SSRF protection)."""
+    url = (raw_url or "").strip()
+    if not url:
+        raise HTTPException(status_code=400, detail="Website URL is required")
+    if not url.startswith(("http://", "https://")):
+        url = f"https://{url}"
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").strip().lower()
+    if parsed.scheme not in ("http", "https") or not host:
+        raise HTTPException(status_code=400, detail="Enter a valid http:// or https:// URL")
+    if host in ("localhost", "127.0.0.1", "::1", "0.0.0.0"):
+        raise HTTPException(status_code=400, detail="Local or private URLs are not allowed")
+    try:
+        infos = socket.getaddrinfo(host, None)
+        for info in infos:
+            ip = ipaddress.ip_address(info[4][0])
+            if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast:
+                raise HTTPException(status_code=400, detail="Local or private URLs are not allowed")
+    except socket.gaierror:
+        raise HTTPException(status_code=400, detail="Could not resolve website domain")
+    return url
 
 
 class _TextExtractor(HTMLParser):
@@ -80,7 +107,7 @@ async def scrape_url(url: str) -> dict:
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-US,en;q=0.5",
     }
-    async with httpx.AsyncClient(timeout=45, follow_redirects=True, max_redirects=5, verify=False) as client:
+    async with httpx.AsyncClient(timeout=45, follow_redirects=True, max_redirects=5, verify=True) as client:
         response = await client.get(url, headers=headers)
         response.raise_for_status()
 

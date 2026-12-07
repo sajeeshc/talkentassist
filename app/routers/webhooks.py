@@ -1,9 +1,13 @@
+import hashlib
+import hmac
+import json
 import os
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import PlainTextResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config import get_settings
 from app.database import get_db
 from app.models.user import User
 from app.routers.admin import require_admin
@@ -41,7 +45,17 @@ async def whatsapp_webhook(request: Request, db: AsyncSession = Depends(get_db))
     """Receive incoming WhatsApp messages.
     Routes to the correct bot based on phone_number_id.
     """
-    body = await request.json()
+    raw_body = await request.body()
+    app_secret = get_settings().whatsapp_app_secret
+    if app_secret:
+        sig_header = request.headers.get("x-hub-signature-256", "")
+        expected = "sha256=" + hmac.new(
+            app_secret.encode("utf-8"), raw_body, hashlib.sha256
+        ).hexdigest()
+        if not sig_header or not hmac.compare_digest(expected, sig_header):
+            raise HTTPException(status_code=403, detail="Invalid Meta webhook signature")
+
+    body = json.loads(raw_body.decode("utf-8")) if raw_body else {}
     await handle_whatsapp_message(db, body)
     return {"status": "ok"}
 

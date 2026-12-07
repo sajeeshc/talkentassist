@@ -1,5 +1,3 @@
-import ipaddress
-import socket
 import time
 import traceback
 import uuid
@@ -18,7 +16,7 @@ from app.middleware.auth import get_current_user
 from app.middleware.rate_limit import rate_limit
 from app.models.user import User
 from app.services.ai_service import generate_response
-from app.services.scraper_service import scrape_website
+from app.services.scraper_service import scrape_website, validate_public_url
 
 router = APIRouter(prefix="/api", tags=["Chat"])
 
@@ -59,30 +57,6 @@ def _prune_demo_sites() -> None:
         _DEMO_SITES.pop(oldest_key, None)
 
 
-def _validate_public_url(raw_url: str) -> str:
-    """Ensure URL is http(s) and does not resolve to local/private networks (SSRF protection)."""
-    url = (raw_url or "").strip()
-    if not url:
-        raise HTTPException(status_code=400, detail="Website URL is required")
-    if not url.startswith(("http://", "https://")):
-        url = f"https://{url}"
-    parsed = urlparse(url)
-    host = (parsed.hostname or "").strip().lower()
-    if parsed.scheme not in ("http", "https") or not host:
-        raise HTTPException(status_code=400, detail="Enter a valid http:// or https:// URL")
-    if host in ("localhost", "127.0.0.1", "::1", "0.0.0.0"):
-        raise HTTPException(status_code=400, detail="Local or private URLs are not allowed")
-    try:
-        infos = socket.getaddrinfo(host, None)
-        for info in infos:
-            ip = ipaddress.ip_address(info[4][0])
-            if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast:
-                raise HTTPException(status_code=400, detail="Local or private URLs are not allowed")
-    except socket.gaierror:
-        raise HTTPException(status_code=400, detail="Could not resolve website domain")
-    return url
-
-
 # --- Demo chat endpoint (for landing page) ---
 class DemoScrapeRequest(BaseModel):
     url: str
@@ -114,7 +88,7 @@ async def demo_scrape_site(
     _rate_limit: None = Depends(demo_scrape_rate_limit),
 ):
     """Scrape up to 3 public pages so visitors can test a live bot on their own website."""
-    clean_url = _validate_public_url(data.url)
+    clean_url = validate_public_url(data.url)
     try:
         pages = await scrape_website(clean_url, max_pages=3)
     except Exception as e:
@@ -242,4 +216,4 @@ async def get_conversation(
     user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
-    return await get_conversation_detail(db, conversation_id)
+    return await get_conversation_detail(db, conversation_id, owner_id=user.id)

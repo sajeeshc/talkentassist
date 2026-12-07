@@ -16,7 +16,8 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     openai_model: str = "gpt-4o-mini"
 
-    # WhatsApp is configured per-bot (not globally)
+    # WhatsApp is configured per-bot (not globally); optional Meta App Secret for X-Hub-Signature-256 verification
+    whatsapp_app_secret: str = ""
 
     # Stripe (only secret key required - products/prices created automatically)
     stripe_secret_key: str = ""

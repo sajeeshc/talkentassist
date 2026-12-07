@@ -204,15 +204,10 @@ async def scrape_website_for_kb(
     bot = await get_bot(db, bot_id, user.id)
     max_pages = min(data.max_pages, 20)  # Cap at 20 pages
 
-    # Validate URL
-    from urllib.parse import urlparse
-    parsed = urlparse(data.url)
-    if parsed.scheme not in ("http", "https") or not parsed.netloc:
-        raise HTTPException(400, "Invalid URL. Must start with http:// or https://")
-
-    from app.services.scraper_service import scrape_website
+    from app.services.scraper_service import scrape_website, validate_public_url
+    clean_url = validate_public_url(data.url)
     try:
-        pages = await scrape_website(data.url, max_pages=max_pages)
+        pages = await scrape_website(clean_url, max_pages=max_pages)
     except Exception as e:
         raise HTTPException(400, f"Scraping failed: {str(e)}")
     
