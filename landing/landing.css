@@ -18,8 +18,8 @@
     --text-muted: #94a3b8;
     --border: #e2e8f0;
     --success: #22c55e;
-    --gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-    --gradient-dark: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #312e81 100%);
+    --gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 55%, #059669 100%);
+    --gradient-dark: radial-gradient(circle at 18% 18%, rgba(99, 102, 241, 0.22), transparent 45%), radial-gradient(circle at 84% 14%, rgba(16, 185, 129, 0.14), transparent 40%), linear-gradient(160deg, #090d16 0%, #0f172a 55%, #111827 100%);
     --glass: rgba(255,255,255,0.08);
     --glass-border: rgba(255,255,255,0.1);
 }
@@ -829,15 +829,16 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 14px;
+    padding: 7px 14px;
     margin-bottom: 18px;
     border-radius: 999px;
-    background: var(--primary-bg);
-    color: var(--primary);
-    border: 1px solid rgba(99, 102, 241, 0.18);
+    background: rgba(99, 102, 241, 0.16);
+    color: #c7d2fe;
+    border: 1px solid rgba(129, 140, 248, 0.32);
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.01em;
+    backdrop-filter: blur(8px);
 }
 .sidebar-item .icon,
 .integration-logo .icon,
@@ -1554,6 +1555,26 @@ body {
     justify-content: center;
     font-size: 22px;
     flex-shrink: 0;
+}
+
+/* ============================================
+   Shared Editorial Legal Pages (Privacy / Terms / Cookies)
+   ============================================ */
+.legal-page {
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 320px);
+}
+.legal-content {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 44px 48px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.05);
+}
+@media (max-width: 640px) {
+    .legal-content {
+        padding: 28px 20px;
+        border-radius: 14px;
+    }
 }
 .contact-item h4 {
     font-size: 17px;
