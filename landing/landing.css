@@ -802,15 +802,49 @@ body {
     opacity: 1;
 }
 .feature-icon {
-    width: 70px;
-    height: 70px;
+    width: 64px;
+    height: 64px;
     background: linear-gradient(135deg, var(--primary-bg) 0%, #e0e7ff 100%);
-    border-radius: 18px;
+    color: var(--primary);
+    border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 24px;
-    font-size: 30px;
+    font-size: 26px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.feature-card:hover .feature-icon {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(99, 102, 241, 0.16);
+}
+.feature-icon-wa {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    color: #059669;
+}
+.feature-card:hover .feature-icon-wa {
+    box-shadow: 0 10px 24px rgba(5, 150, 105, 0.16);
+}
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    margin-bottom: 18px;
+    border-radius: 999px;
+    background: var(--primary-bg);
+    color: var(--primary);
+    border: 1px solid rgba(99, 102, 241, 0.18);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+.sidebar-item .icon,
+.integration-logo .icon,
+.chat-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 .feature-card h3 {
     font-size: 19px;
@@ -1513,6 +1547,7 @@ body {
     width: 52px;
     height: 52px;
     background: linear-gradient(135deg, var(--primary-bg) 0%, #e0e7ff 100%);
+    color: var(--primary);
     border-radius: 14px;
     display: flex;
     align-items: center;
