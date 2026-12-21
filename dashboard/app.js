@@ -353,6 +353,8 @@ async function showCreateBot() {
   document.getElementById("bot-wa-verify").value = "";
   document.getElementById("wa-webhook-url").textContent = window.location.origin + "/api/webhooks/whatsapp";
   renderKbEntries(null);
+  const installSec = document.querySelector("#bot-modal .install-section");
+  if (installSec) installSec.style.display = "none";
   document.getElementById("bot-modal").style.display = "flex";
 }
 
@@ -375,6 +377,8 @@ function editBot(id) {
   document.getElementById("bot-lead-capture").checked = bot.lead_capture_enabled !== false;
   document.getElementById("wa-webhook-url").textContent = window.location.origin + "/api/webhooks/whatsapp";
   renderKbEntries(bot.knowledge_base);
+  const installSec = document.querySelector("#bot-modal .install-section");
+  if (installSec) installSec.style.display = "block";
   document.getElementById("bot-modal").style.display = "flex";
   // Initialize install tab with embed code
   showInstallTab("embed");
