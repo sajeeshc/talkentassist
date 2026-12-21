@@ -253,8 +253,8 @@ body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Robo
 .plan-card li::before { content: "\2713"; color: var(--success); font-weight: 700; background: #ecfdf5; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; }
 
 /* Modal */
-.modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15,23,42,0.6); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 10000; animation: fadeIn 0.2s ease; }
-.modal-content { background: white; border-radius: 20px; padding: 36px; width: 520px; max-width: 90vw; max-height: 90vh; overflow-y: auto; box-shadow: 0 25px 80px rgba(0,0,0,0.2); animation: fadeInUp 0.3s ease; }
+.modal { position: fixed; inset: 0; background: rgba(15,23,42,0.6); backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px; overflow-y: auto; z-index: 10000; animation: fadeIn 0.2s ease; }
+.modal-content { background: white; border-radius: 20px; padding: 32px 36px 44px; width: 520px; max-width: 92vw; max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain; margin: auto; box-shadow: 0 25px 80px rgba(0,0,0,0.2); animation: fadeInUp 0.3s ease; }
 .modal-lg { width: 720px; }
 .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
 .modal-header h2 { font-size: 20px; font-weight: 700; }
